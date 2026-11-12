@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Icon from '../../components/Icon.astro';
+import SettingsButton from '../../components/SettingsButton.astro';
+import { REPORTS, formatDate, loadChapters, loadGlossary, reportHref, type Report } from '../../reports';
+
+export function getStaticPaths() {
+  return REPORTS.map((report) => ({ params: { report: report.slug }, props: { report } }));
+}
+
+const { report } = Astro.props as { report: Report };
+const chapters = await loadChapters(report);
+const glossary = await loadGlossary(report);
+const minutes = chapters.reduce((sum, c) => sum + c.minutes, 0);
+const length = minutes >= 90 ? `About ${Math.round(minutes / 60)} hours` : `${minutes} min`;
+const groups = report.parts.map((part) => ({ part, items: chapters.filter((c) => c.part === part) }));
+const showParts = report.parts.length > 1;
+---
+
+<Base title={report.title} description={report.summary} og={report.slug}>
+  <header class="topbar">
+    <a class="icon-btn" href="/" aria-label="Reports"><Icon name="back" /></a>
+    <a class="title" href="/">Reports</a>
+    <SettingsButton />
+  </header>
+  <main class="page">
+    <section class="book-hero">
+      <Cover report={report} />
+      <div>
+        <h1>{report.title}</h1>
+        <p class="dek">{report.summary}</p>
+        <p class="meta">
+          {chapters.length > 1 && <span>{chapters.length} chapters</span>}
+          <span>{length}</span>
+          <time datetime={report.date}>{formatDate(report.date)}</time>
+        </p>
+        <div class="actions">
+          <a class="btn primary" data-start href={reportHref(report, chapters[0].slug)}>Start reading</a>
+          <a class="btn" data-continue={report.slug} hidden href={reportHref(report, chapters[0].slug)}>Continue</a>
+        </div>
+      </div>
+    </section>
+    <section class="contents" aria-label="Contents">
+      {
+        groups.map(({ part, items }) => (
+          <>
+            {showParts && <h2>{part}</h2>}
+            <ol>
+              {items.map((c) => (
+                <li>
+                  <a href={reportHref(report, c.slug)}>
+                    <span class="n">{c.order}</span>
+                    <span class="t">{c.title}</span>
+                    <span class="m">{c.minutes} min</span>
+                    <span class="s">{c.summary}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        ))
+      }
+      {
+        glossary && (
+          <>
+            <h2>Reference</h2>
+            <ol>
+              <li>
+                <a href={reportHref(report, 'glossary')}>
+                  <span class="n">A</span>
+                  <span class="t">Glossary</span>
+                  <span class="m" />
+                  <span class="s">Every term the chapters use, in plain words.</span>
+                </a>
+              </li>
+            </ol>
+          </>
+        )
+      }
+    </section>
+  </main>
+</Base>

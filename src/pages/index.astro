@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import SettingsButton from '../components/SettingsButton.astro';
+import { REPORTS, formatDate, reportHref } from '../reports';
+---
+
+<Base title="Reports" description="Long-form reports and books from monosodiums." og="index">
+  <header class="topbar">
+    <a class="title" href="https://monosodiums.com">monosodiums</a>
+    <SettingsButton />
+  </header>
+  <main class="page">
+    <h1 class="page-title">Reports</h1>
+    <ul class="shelf">
+      {
+        REPORTS.map((report) => (
+          <li>
+            <a href={reportHref(report)}>
+              <Cover report={report} />
+              <div>
+                <h2>{report.title}</h2>
+                <p>{report.summary}</p>
+                <time datetime={report.date}>{formatDate(report.date)}</time>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>

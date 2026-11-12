@@ -1,0 +1,75 @@
+---
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import SettingsButton from '../components/SettingsButton.astro';
+import { reportHref, type Chapter, type Report } from '../reports';
+
+interface Props {
+  title: string;
+  description: string;
+  report: Report;
+  chapters: Chapter[];
+  current: string;
+  hasGlossary: boolean;
+}
+
+const { title, description, report, chapters, current, hasGlossary } = Astro.props;
+const og = `${report.slug}/${current}`;
+const groups = report.parts.map((part) => ({ part, items: chapters.filter((c) => c.part === part) }));
+const showParts = report.parts.length > 1;
+---
+
+<Base title={title} description={description} og={og} type="article">
+  <header class="topbar">
+    <button class="icon-btn toc-only-mobile" type="button" data-toc-open aria-controls="toc" aria-expanded="false" aria-label="Contents">
+      <Icon name="menu" />
+    </button>
+    <a class="title" href={reportHref(report)}>{report.title}</a>
+    <SettingsButton />
+  </header>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="shell">
+    <nav id="toc" class="toc" aria-label="Contents">
+      <div class="toc-head">
+        <a href={reportHref(report)}>{report.title}</a>
+        <button class="icon-btn" type="button" data-toc-close aria-label="Close contents"><Icon name="close" /></button>
+      </div>
+      {
+        groups.map(({ part, items }) => (
+          <>
+            {showParts && <p class="part">{part}</p>}
+            <ol>
+              {items.map((c) => (
+                <li>
+                  <a class="item" href={reportHref(report, c.slug)} aria-current={c.slug === current ? 'page' : undefined}>
+                    <span class="n">{c.order}</span>
+                    <span>{c.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        ))
+      }
+      {
+        hasGlossary && (
+          <>
+            <p class="part">Reference</p>
+            <ol>
+              <li>
+                <a class="item" href={reportHref(report, 'glossary')} aria-current={current === 'glossary' ? 'page' : undefined}>
+                  <span class="n">A</span>
+                  <span>Glossary</span>
+                </a>
+              </li>
+            </ol>
+          </>
+        )
+      }
+    </nav>
+    <div class="backdrop" data-toc-close></div>
+    <main class="reader">
+      <slot />
+    </main>
+  </div>
+</Base>

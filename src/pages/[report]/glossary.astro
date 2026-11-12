@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import Reader from '../../layouts/Reader.astro';
+import { REPORTS, loadChapters, loadGlossary } from '../../reports';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const report of REPORTS) {
+    const glossary = await loadGlossary(report);
+    if (glossary) paths.push({ params: { report: report.slug }, props: { report, glossary, chapters: await loadChapters(report) } });
+  }
+  return paths;
+}
+
+const { report, glossary, chapters } = Astro.props;
+const { Content } = await render(glossary);
+---
+
+<Reader title={`Glossary · ${report.title}`} description="Every term the chapters use, in plain words." report={report} chapters={chapters} current="glossary" hasGlossary>
+  <article class="chapter">
+    <header class="chapter-head">
+      <p class="eyebrow">Reference</p>
+      <h1>{glossary.data.title}</h1>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Reader>

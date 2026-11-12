@@ -1,0 +1,10 @@
+.callout {
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+.hero {
+  background: linear-gradient(160deg, #1d2b57, #0b1029);
+}
+blockquote {
+  border-left: 3px solid var(--line);
+}

@@ -1,0 +1,16 @@
+---
+import type { Report } from '../reports';
+
+interface Props {
+  report: Report;
+}
+
+const { report } = Astro.props;
+const count = report.chapters.length;
+---
+
+<div class="cover" style={`--cover: ${report.cover.color}`} aria-hidden="true">
+  <span class="kicker">{count === 1 ? 'Report' : `${count} chapters`}</span>
+  <span class="name">{report.title}</span>
+  <span class="sub">{report.cover.note}</span>
+</div>

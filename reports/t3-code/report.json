@@ -1,0 +1,142 @@
+{
+  "title": "Reading T3 Code",
+  "summary": "How the T3 Code team builds software, read closely and compared with my own projects.",
+  "date": "2026-11-12",
+  "audience": "An aspiring junior engineer who has shipped solo side projects (SvelteKit on Vercel and Cloudflare Workers, Convex, an MCP server, a Three.js portfolio, a pnpm monorepo) but has never worked inside a large team codebase.",
+  "cover": {
+    "color": "#22344f",
+    "note": "pingdotgg/t3code @ e1fad19"
+  },
+  "sources": [
+    {
+      "repo": "pingdotgg/t3code",
+      "sha": "e1fad19018bbc6aae612f2b2226133f10912cb62",
+      "local": "~/src-cache/t3code"
+    },
+    {
+      "repo": "Mona-kecil/antre",
+      "sha": "dad916f8c89fe55707a209c4244f79ba732c4b5e",
+      "local": "~/github/antre"
+    },
+    {
+      "repo": "Mona-kecil/dotfiles",
+      "sha": "a3dee1a0ba8924f55021c8a5e01fe2df178e0e74",
+      "local": "~/github/dotfiles"
+    },
+    {
+      "repo": "Mona-kecil/fud",
+      "sha": "14d119e47201b47d83dbb4e6a78df817204017bd",
+      "local": "~/github/fud"
+    },
+    {
+      "repo": "Mona-kecil/monosodiums",
+      "sha": "2e8bc4271750eb4029a8a5c12ce9d726114987c0",
+      "local": "~/github/monosodiums"
+    },
+    {
+      "repo": "Mona-kecil/vibe-idx",
+      "sha": "77b1396624a7c5948e21d6d96eb6ebcbc72775bb",
+      "local": "~/github/vibe-idx"
+    }
+  ],
+  "parts": [
+    "Orientation",
+    "How the repo is organized",
+    "Architecture",
+    "Engineering culture",
+    "Shipping",
+    "How they actually work"
+  ],
+  "chapters": [
+    {
+      "slug": "docs-first",
+      "part": "Orientation",
+      "title": "Read the docs before the code"
+    },
+    {
+      "slug": "monorepo-layout",
+      "part": "How the repo is organized",
+      "title": "The shape of the monorepo"
+    },
+    {
+      "slug": "toolchain",
+      "part": "How the repo is organized",
+      "title": "The toolchain"
+    },
+    {
+      "slug": "one-server-many-clients",
+      "part": "Architecture",
+      "title": "One server, many clients"
+    },
+    {
+      "slug": "contracts",
+      "part": "Architecture",
+      "title": "Contracts: one schema for the wire"
+    },
+    {
+      "slug": "effect",
+      "part": "Architecture",
+      "title": "Effect: services, layers, and typed errors"
+    },
+    {
+      "slug": "adapters",
+      "part": "Architecture",
+      "title": "Adapters: one interface, many providers"
+    },
+    {
+      "slug": "remote-and-auth",
+      "part": "Architecture",
+      "title": "Remote access and auth"
+    },
+    {
+      "slug": "orchestration-v2",
+      "part": "Architecture",
+      "title": "Orchestration v2"
+    },
+    {
+      "slug": "writing-for-agents",
+      "part": "Engineering culture",
+      "title": "Writing for agents"
+    },
+    {
+      "slug": "rules-as-lints",
+      "part": "Engineering culture",
+      "title": "Turning review comments into lint rules"
+    },
+    {
+      "slug": "hit-every-surface",
+      "part": "Engineering culture",
+      "title": "Hit every surface"
+    },
+    {
+      "slug": "performance",
+      "part": "Engineering culture",
+      "title": "Performance as a feature"
+    },
+    {
+      "slug": "testing",
+      "part": "Engineering culture",
+      "title": "How they test"
+    },
+    {
+      "slug": "ci-and-prs",
+      "part": "Shipping",
+      "title": "CI and pull request hygiene"
+    },
+    {
+      "slug": "releases-and-observability",
+      "part": "Shipping",
+      "title": "Releases and observability"
+    },
+    {
+      "slug": "reading-history",
+      "part": "How they actually work",
+      "title": "Reading the history"
+    },
+    {
+      "slug": "capstone",
+      "part": "How they actually work",
+      "title": "Capstone: three practices to adopt"
+    }
+  ]
+}

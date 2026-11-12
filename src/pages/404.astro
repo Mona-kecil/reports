@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import SettingsButton from '../components/SettingsButton.astro';
+---
+
+<Base title="Page not found" description="This page does not exist." og="index">
+  <header class="topbar">
+    <a class="title" href="/">Reports</a>
+    <SettingsButton />
+  </header>
+  <main class="notfound">
+    <h1>Page not found</h1>
+    <p><a href="/">Go to Reports</a></p>
+  </main>
+</Base>

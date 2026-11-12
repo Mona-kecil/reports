@@ -1,0 +1,26 @@
+{
+  "name": "t3code-book",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "node scripts/check.mjs",
+    "selftest": "node scripts/selftest.mjs",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev --port 8787",
+    "verify": "node scripts/verify.mjs",
+    "deploy": "node scripts/check.mjs --complete && node scripts/selftest.mjs && astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.8",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "astro": "^7.4.11",
+    "wrangler": "^4.160.1"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "playwright-core": "^1.65.0",
+    "satori": "^0.63.2"
+  }
+}

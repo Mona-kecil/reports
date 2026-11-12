@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Reader from '../../layouts/Reader.astro';
+import { REPORTS, loadChapters, loadGlossary, reportHref } from '../../reports';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const report of REPORTS) {
+    const chapters = await loadChapters(report);
+    const hasGlossary = Boolean(await loadGlossary(report));
+    chapters.forEach((chapter, i) =>
+      paths.push({
+        params: { report: report.slug, chapter: chapter.slug },
+        props: { report, chapters, chapter, hasGlossary, prev: chapters[i - 1], next: chapters[i + 1] },
+      }),
+    );
+  }
+  return paths;
+}
+
+const { report, chapters, chapter, hasGlossary, prev, next } = Astro.props;
+const { Content } = await render(chapter.entry);
+const eyebrow = report.parts.length > 1 ? `Chapter ${chapter.order} · ${chapter.part}` : `Chapter ${chapter.order}`;
+---
+
+<Reader title={`${chapter.title} · ${report.title}`} description={chapter.summary} report={report} chapters={chapters} current={chapter.slug} hasGlossary={hasGlossary}>
+  <article class="chapter" data-last-read={report.slug} data-href={reportHref(report, chapter.slug)} data-order={chapter.order}>
+    <header class="chapter-head">
+      {chapters.length > 1 && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{chapter.title}</h1>
+      <p class="dek">{chapter.summary}</p>
+      <p class="meta"><span>{chapter.minutes} min read</span></p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <nav class="pager" aria-label="Chapters">
+    {prev && <a class="prev" href={reportHref(report, prev.slug)}><small>Previous</small>{prev.title}</a>}
+    {next && <a class="next" href={reportHref(report, next.slug)}><small>Next</small>{next.title}</a>}
+    {!next && hasGlossary && <a class="next" href={reportHref(report, 'glossary')}><small>Next</small>Glossary</a>}
+  </nav>
+</Reader>

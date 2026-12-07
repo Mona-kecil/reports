@@ -1,0 +1,21 @@
+{
+  "title": "Faceless Affiliate Playbook",
+  "summary": "What to sell, which format to make, which rules bind you, and how to start a faceless, AI-voiced short-form channel that sells in Indonesia and grows in English.",
+  "date": "2026-12-07",
+  "audience": "A solo builder who codes but has no background in video, editing, audio, or marketing, and wants to make faceless short-form videos with AI voices: selling through affiliate links in Indonesia and building an audience in English. Nothing may rely on a real person's appearance.",
+  "cover": {
+    "color": "#3b2a20",
+    "note": "Web research, December 2026"
+  },
+  "sources": [],
+  "parts": ["Decide", "Know the rules", "Make it"],
+  "chapters": [
+    { "slug": "the-plan", "part": "Decide", "title": "The plan in one page" },
+    { "slug": "formats", "part": "Decide", "title": "Four formats compared" },
+    { "slug": "products", "part": "Decide", "title": "What to sell without a body" },
+    { "slug": "rules", "part": "Know the rules", "title": "Platform and legal rules" },
+    { "slug": "stack", "part": "Make it", "title": "Tools and what they cost" },
+    { "slug": "craft", "part": "Make it", "title": "Craft you can follow as rules" },
+    { "slug": "first-30-days", "part": "Make it", "title": "The first 30 days" }
+  ]
+}

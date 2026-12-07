@@ -77,7 +77,7 @@ Five things this research could not confirm. Ask TikTok Shop support about the b
 
 </details>
 
-- **The beauty and health AI rule in Indonesia.** Ask TikTok Shop Indonesia seller support whether the US rule from 19 October 2026 applies.
+- **The beauty and health AI rule in Indonesia.** Ask TikTok Shop Indonesia seller support whether the US rule from 19 October 2026 applies, and whether a close-up animated diagram of how a deodorant works, with no person or skin on screen, is allowed. Send them a draft.
 - **Product links on photo posts.** Ask the same support whether photo and carousel posts can carry links in Indonesia.
 - **Commercial use of Flow output.** Read Google's terms for generated clips on a consumer plan.
 - **Commission rates in your category.** The affiliate marketplace shows them once your account is set up.

@@ -24,13 +24,14 @@ Commission rates are harder to pin down. Sellers set the rate per product, so th
 <details class="tldr">
 <summary>TL;DR</summary>
 
-Fashion fit, Muslim fashion, and makeup looks need a person to show the result. Skincare and health need proof on skin, which AI is no longer allowed to fake on TikTok Shop US. Gadgets, storage, cleaning, and drinkware show their benefit on the object itself.
+Fashion fit, Muslim fashion, and makeup looks need a person to show the result. Gadgets, storage, cleaning, and drinkware show their benefit on the object. Deodorant and body care can be explained up close with science diagrams, but whether TikTok Shop allows that is unclear.
 
 </details>
 
 Ask one question of each product: where does the benefit show up?
 
-- **On a body.** Clothing fit, hijab styles, makeup looks, and skincare results show up on a person. A faceless video cannot show them honestly, and AI faking them is against the rules. The [rules chapter](../rules/) has the detail.
+- **On a body, as a look.** Clothing fit, hijab styles, and makeup looks show up on a person. A faceless video cannot show them honestly, and AI faking them is against the rules.
+- **Under the skin, as a mechanism.** Deodorant, body care, and oral care work through things nobody sees, such as sweat glands and bacteria. A close-up science animation can explain them without a person. The open question is whether TikTok Shop counts that as AI demonstrating the product's effect. The [rules chapter](../rules/) has the detail.
 - **On the object or the space.** A vegetable chopper chops, an organizer clears a drawer, a power bank charges a phone. You can show all of that with product images and an animation, and the animation explains something real.
 
 This sorting is an inference from the formats and policies in this book. No source tested faceless performance by category directly.
@@ -40,7 +41,7 @@ This sorting is an inference from the formats and policies in this book. No sour
 <details class="tldr">
 <summary>TL;DR</summary>
 
-Start with kitchen and home gadgets, then storage, then tech accessories. Cleaning products and drinkware also fit. Body care is risky and supplements should be avoided.
+Start with kitchen and home gadgets, then storage, then tech accessories. Cleaning products and drinkware also fit. Deodorant and body care could rise to the top if TikTok Shop allows science explainers. Supplements should be avoided.
 
 </details>
 
@@ -49,7 +50,7 @@ Start with kitchen and home gadgets, then storage, then tech accessories. Cleani
 3. **Tech accessories.** Chargers, power banks, and earphones. "How fast charging works" is a ready-made explainer, and order values are higher.
 4. **Cleaning products and appliances.** Problem and solution fit well. Avoid any "removes stains instantly" claim, since exaggerated results are banned.
 5. **Drinkware and bottles.** Simple function and low claim risk.
-6. **Body care, including deodorant.** The biggest category, so demand is proven. But AI may not show it working on the body under the US rule, and BPOM enforces claims. Only try it with real product footage and no efficacy claims.
+6. **Deodorant and body care, as science explainers.** The biggest category by transactions, and the mechanism (sweat glands, bacteria, odor) makes a good close-up animation. It is ranked here only because the TikTok Shop rule on AI showing beauty effects is unclear for diagrams. If seller support says yes, move it to the top. Keep every claim to what the product label says.
 7. **Supplements and health.** The highest commissions and the strictest rules. Avoid them.
 
 ## How to pick your first ten products

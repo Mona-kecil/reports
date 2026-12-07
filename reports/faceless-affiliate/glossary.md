@@ -4,27 +4,31 @@ title: Glossary
 
 ### Affiliate
 
-Someone who promotes another seller's product and earns a commission on each sale made through their link.
+Someone who promotes another seller's product and earns a commission on each sale made through their link or yellow cart.
 
 ### AI label
 
 A platform's own toggle that marks a post as made or heavily edited with AI. TikTok Shop and Shopee require it for AI content, including AI voices on Shopee.
 
+### AnimationMixer
+
+A Three.js controller that plays skeletal animations bundled inside a GLB model. For deterministic frame rendering, drive it with `setTime(seconds)` instead of `update(delta)`.
+
 ### BPOM
 
-Indonesia's food and drug agency. It registers cosmetics, food, and supplements, and acts against products that make claims beyond their registration.
+Indonesia's food and drug agency. It registers cosmetics, food, and supplements, and acts against listings or ads that make medical claims beyond their registration.
 
-### Faceless content
+### CC0
 
-Videos where no real person appears on screen. In this book it also means the voice is AI generated.
+Creative Commons Zero, a public domain dedication. CC0 assets such as Kenney Mini Characters and Quaternius packs can be used freely in commercial videos without attribution or licensing risk.
 
-### Flow credits
+### Deterministic render
 
-The monthly allowance Google gives for generating video in Flow. The Pro plan includes 1,000 a month, and they do not roll over.
+A scene where every frame is computed solely from the current timestamp `t`, without depending on the previous frame. Multi-worker renderers like HyperFrames require this because workers render frames out of order.
 
-### Forced alignment
+### GLB
 
-Matching a known script to a recording to find the exact start time of every word. Captions and animation beats use those times.
+The binary version of glTF, a standard 3D model format that bundles meshes, skeletons, and animations into a single file that Three.js loads directly with `GLTFLoader`.
 
 ### Golden Tick
 
@@ -32,16 +36,28 @@ Shopee's verification badge for creators. Since November 2025, only Golden Tick 
 
 ### Hook rate
 
-The share of viewers who keep watching past the first three seconds. A low hook rate means the opening of the video fails.
+The share of viewers who keep watching past the first three seconds. A low hook rate means the opening beat fails to stop the scroll.
+
+### Interest graph
+
+A feed ranking system, used by TikTok, that tests every new post on a fresh cold batch of strangers based on topic and watch time rather than only on existing followers.
 
 ### KTP
 
-The Indonesian national identity card. TikTok Shop asks Indonesian affiliates to verify with it.
+The Indonesian national identity card. TikTok Shop requires Indonesian affiliates to verify their identity with a KTP before earning commissions.
 
-### Mechanism explainer
+### LUFS
 
-A short video that shows a problem, animates how a product solves it, and ends on the product.
+Loudness Units relative to Full Scale, a measure of perceived audio loudness. Normalizing voiceovers to `-14 LUFS` keeps speech clear and consistent on TikTok, Reels, and Shorts.
 
-### Microdrama
+### Prosody
 
-A series of short vertical drama episodes, usually one to two minutes each.
+The rhythm, stress, pauses, breaths, and emotional tone of spoken dialogue. Strong prosody makes comedic timing land, while flat newsreader TTS kills jokes.
+
+### Safe zone
+
+The middle band of a 1080 by 1920 vertical frame that stays clear of TikTok's top header, right-side action buttons, and bottom caption overlay.
+
+### Yellow cart
+
+TikTok Shop's in-video product tag (`keranjang kuning`) that lets viewers buy a tagged product directly inside the app. Full access for promoting other sellers' products in Indonesia requires 600 followers.

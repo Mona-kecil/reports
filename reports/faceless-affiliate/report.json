@@ -1,21 +1,20 @@
 {
-  "title": "Faceless Affiliate Playbook",
-  "summary": "What to sell, which format to make, which rules bind you, and how to start a faceless, AI-voiced short-form channel that sells in Indonesia and grows in English.",
-  "date": "2026-12-07",
-  "audience": "A solo builder who codes but has no background in video, editing, audio, or marketing, and wants to make faceless short-form videos with AI voices: selling through affiliate links in Indonesia and building an audience in English. Nothing may rely on a real person's appearance.",
+  "title": "Faceless Short-Form Playbook",
+  "summary": "A zero-cost playbook for building a faceless 3D short-form channel from 0 followers to affiliate sales in Indonesia, written for both a human showrunner and a coding agent.",
+  "date": "2026-12-08",
+  "audience": "A solo builder with no video background, and the AI coding agent building videos with them. Everything runs at Rp0 extra spend using premade CC0 3D assets, Gemini Flash TTS, Three.js, and HyperFrames.",
   "cover": {
-    "color": "#3b2a20",
-    "note": "Web research, December 2026"
+    "color": "#26332d",
+    "note": "Field-tested workflow, December 2026"
   },
   "sources": [],
-  "parts": ["Decide", "Know the rules", "Make it"],
+  "parts": ["Strategy", "The Studio Pipeline", "Operating Rules"],
   "chapters": [
-    { "slug": "the-plan", "part": "Decide", "title": "The plan in one page" },
-    { "slug": "formats", "part": "Decide", "title": "Four formats compared" },
-    { "slug": "products", "part": "Decide", "title": "What to sell without a body" },
-    { "slug": "rules", "part": "Know the rules", "title": "Platform and legal rules" },
-    { "slug": "stack", "part": "Make it", "title": "Tools and what they cost" },
-    { "slug": "craft", "part": "Make it", "title": "Craft you can follow as rules" },
-    { "slug": "first-30-days", "part": "Make it", "title": "The first 30 days" }
+    { "slug": "the-plan", "part": "Strategy", "title": "The two-phase strategy" },
+    { "slug": "story-and-script", "part": "Strategy", "title": "Stories, scripts, and show-don't-tell" },
+    { "slug": "voice-first", "part": "The Studio Pipeline", "title": "Voice first with Gemini Flash TTS" },
+    { "slug": "glb-threejs-engine", "part": "The Studio Pipeline", "title": "Premade 3D assets in Three.js and HyperFrames" },
+    { "slug": "agent-runbook", "part": "Operating Rules", "title": "The 15-minute agent build loop" },
+    { "slug": "rules-and-growth", "part": "Operating Rules", "title": "Platform rules, monetization, and the first 30 days" }
   ]
 }

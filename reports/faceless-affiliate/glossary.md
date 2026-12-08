@@ -26,6 +26,10 @@ Creative Commons Zero, a public domain dedication. CC0 assets such as Kenney Min
 
 A scene where every frame is computed solely from the current timestamp `t`, without depending on the previous frame. Multi-worker renderers like HyperFrames require this because workers render frames out of order.
 
+### Flash-forward hook
+
+A 1 to 1.5 second cold-open teaser placed at `0:00` that previews the loudest or funniest climax beat before snapping into scene one. It spikes the 3-second hook rate without spoiling the full ending payoff.
+
 ### GLB
 
 The binary version of glTF, a standard 3D model format that bundles meshes, skeletons, and animations into a single file that Three.js loads directly with `GLTFLoader`.
@@ -57,6 +61,10 @@ The rhythm, stress, pauses, breaths, and emotional tone of spoken dialogue. Stro
 ### Safe zone
 
 The middle band of a 1080 by 1920 vertical frame that stays clear of TikTok's top header, right-side action buttons, and bottom caption overlay.
+
+### Snapshot preview
+
+A fast multi-frame PNG contact sheet captured with `hyperframes snapshot --at ...` in roughly five seconds at zero API cost, used to approve 3D framing, crowd density, and typography before generating TTS or rendering a full MP4.
 
 ### Yellow cart
 

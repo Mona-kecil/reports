@@ -42,7 +42,23 @@ Our first draft of the office boss-versus-employee skit started mid-complaint wi
 3. **The turn or clapback (8 to 12 seconds).** Deliver the calm counterpunch. Intercut a quick 1.5-second silent reaction shot of the other character realizing their mistake halfway through the speech so the camera stays alive.
 4. **Silence plus visual punchline (3 to 5 seconds).** Hold 1.2 to 1.5 seconds of complete dead silence on the defeated character's face with zero text. Then cut to a visual aftermath, such as the boss casually walking past a taped *"DICARI STAFF BARU"* notice while three frantic WhatsApp notification banners chime in from the top, followed by a hard cut to black.
 
-Keep total runtime between 18 and 26 seconds. If a scene drags past 30 seconds, trim pauses and redundant clauses until every second earns its place.
+Keep total runtime between 18 and 28 seconds. If a scene drags past 30 seconds, trim pauses and redundant clauses until every second earns its place.
+
+## The POV comparison format and flash-forward hook
+
+<details class="tldr">
+<summary>TL;DR</summary>
+
+When adapting a multi-scenario Threads list (like Jakarta public transit etiquette), never open on a black title card or your quietest scene. Open on a live 1.5-second flash-forward of the loudest climax, then snap through the contrast sequence and end on the full chaotic payoff.
+
+</details>
+
+Single-room office dramas are not the only Threads format that works. Multi-scenario Indonesian comparison lists (such as bumping into someone on TransJakarta versus MRT, LRT, and KRL) trigger massive shares and regional comment debates if you structure the pacing right.
+
+- **Never open on a black screen.** Black intro cards (`"Tipe-tipe orang di..."`) destroy the feed thumbnail and spike `0:00` to `0:01` swipes. Start frame `0:00` directly on the live animated 3D scene with clean centered POV typography overhead.
+- **Use a 1.5-second [flash-forward hook](../glossary/#flash-forward-hook).** Opening on your quietest polite scene (such as a gentle MRT apology) loses cold scrollers before they realize it is comedy. Placing a 1.5-second teaser of the loudest climax right at `0:00.02` (train slam plus *"WOY! GILA LU YA?!"* under `POV: Nyenggol orang di Transum Jakarta`), then zip-cutting straight into `TransJakarta -> MRT -> LRT -> Full KRL`, gives you a nuclear 3-second [hook rate](../glossary/#hook-rate) while preserving the complete climax and third-character payoff for the ending.
+- **Cut mid-sentence for comedic whiplash.** Letting a polite *sungkan* apology loop get interrupted mid-word (*"Enggak kak, beneran aku..."*) by a metallic KRL brake slam lands far harder than cleanly finishing every polite line.
+- **Seed subtle comment bait.** Leave harmless relatable absurdities uncorrected in dialogue (such as someone yelling *"Bukan lu doang yang mau ke Bogor!"* on TransJakarta) and pin one casual question in the comments (*"Yang sering transit Manggarai pasti relate, kalian tim mana nih?"*) to trigger replies and shares without begging for engagement.
 
 ## Show, do not preach
 
@@ -60,7 +76,7 @@ Follow five rules when rewriting any raw story into a skit.
 - **Kill the narrator.** Let characters speak directly to each other. If you think you need a narrator to explain context, add a 3-second opening line or a background prop instead.
 - **Plant visual props instead of explaining.** When the employee complains about overseas vacations, cut for one second to the blue rolling suitcase sitting beside the boss's desk. The viewer connects the dots themselves, which feels funnier than reading an explanation.
 - **Drop emotion labels.** Never put `"BOS (TEGAS)"` or `"...langsung diem"` on screen. Good voice [prosody](../glossary/#prosody) and a silent close-up communicate tone without spoiling the joke.
-- **Use small cinema subtitles, placed low.** Keep subtitles clean, short, and positioned in the lower-mid [safe zone](../glossary/#safe-zone) so they never block characters' faces.
+- **Use small cinema subtitles and clean native headers.** Keep subtitles clean, short, and positioned in the lower-mid [safe zone](../glossary/#safe-zone) (`top: 1310px` to `1335px`) so they never block faces. For POV episode titles, use clean centered two-line typography in the upper-center safe band (`top: 290px` to `310px`), never dark AI-slop pills with glowing colored dots jammed against the top notch.
 - **Leave the ending hanging.** Hard-cutting to black right after the punchline forces viewers to form their own verdict and argue in the comments. Spoon-feeding a moral kills the debate.
 
 ## Adapting the formula for Phase 2 soft-selling

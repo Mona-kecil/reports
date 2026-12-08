@@ -2,7 +2,7 @@
   "title": "Faceless Short-Form Playbook",
   "summary": "A zero-cost playbook for building a faceless 3D short-form channel from 0 followers to affiliate sales in Indonesia, written for both a human showrunner and a coding agent.",
   "date": "2026-12-08",
-  "audience": "A solo builder with no video background, and the AI coding agent building videos with them. Everything runs at Rp0 extra spend using premade CC0 3D assets, Gemini Flash TTS, Three.js, and HyperFrames.",
+  "audience": "A solo builder with no video background, and the AI coding agent building videos with them. Everything runs at Rp0 during Phase 1 using premade CC0 3D assets, Fish Audio s3-pro-free (or Gemini Flash TTS), Three.js, and HyperFrames.",
   "cover": {
     "color": "#26332d",
     "note": "Field-tested workflow, December 2026"
@@ -12,7 +12,7 @@
   "chapters": [
     { "slug": "the-plan", "part": "Strategy", "title": "The two-phase strategy" },
     { "slug": "story-and-script", "part": "Strategy", "title": "Stories, scripts, and show-don't-tell" },
-    { "slug": "voice-first", "part": "The Studio Pipeline", "title": "Voice first with Gemini Flash TTS" },
+    { "slug": "voice-first", "part": "The Studio Pipeline", "title": "Voice acting with Fish Audio and Gemini TTS" },
     { "slug": "glb-threejs-engine", "part": "The Studio Pipeline", "title": "Premade 3D assets in Three.js and HyperFrames" },
     { "slug": "agent-runbook", "part": "Operating Rules", "title": "The 15-minute agent build loop" },
     { "slug": "rules-and-growth", "part": "Operating Rules", "title": "Platform rules, monetization, and the first 30 days" }

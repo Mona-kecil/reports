@@ -89,8 +89,29 @@ A vertical 1080 by 1920 TikTok canvas has narrow horizontal width and heavy UI c
   - Medium close-up on one speaker: camera at `z = 2.25` to `2.70`, `y = 1.00`, aiming at the character's head/chest (`y = 0.56` to `0.60`). Going closer than `z = 1.6` shoves the lens inside chunky Kenney glasses.
   - Tight silent reaction shot: camera at `z = 1.72` to `2.08` with a quick push-in over 1.2 seconds.
   - Wall notice or poster punchline (`0.76` by `1.00` plane): camera at `z = 1.05` to `1.35` so text fills the lower half cleanly below top notification banners.
-- **Subtitle placement.** Place compact cinema-style subtitles (`font-size: 44px`, dark translucent rounded pill) at `top: 1310px` with `80px` side margins. That sits below characters' faces and safely above TikTok's bottom caption area.
+- **Subtitle placement.** Place compact cinema-style subtitles (`font-size: 44px`, dark translucent rounded pill) at `top: 1310px` to `1335px` with `68px` to `80px` side margins. That sits below characters' faces and safely above TikTok's bottom caption area.
+- **Anti-slop POV title placement (no pills, no glowing dots).** Never place episode headers at `top: 120px` (hidden behind phone status bars and TikTok/Reels top navigation) and never wrap them in dark rounded pills with glowing colored dots or left-aligned color bars. Place clean, centered two-line native typography down in the safe upper-center eye line (`top: 290px` to `310px`): a crisp kicker (`40px`, `font-weight: 700`) over a bold headline (`86px`, `font-weight: 900`, tight `-0.03em` tracking, clean white halo shadow over bright cabin walls). Remove any redundant 3D wall signs behind hanging rails so nothing competes with the headline.
 - **Ending reading pace.** Whenever the ending relies on on-screen visual elements (such as a wall note plus three sliding chat notifications), space chimes at least `0.85` to `0.90` seconds apart and hold the final frame for at least `2.0` full seconds before cutting to black.
+
+## Prototyping 3D setups for free with `hyperframes snapshot`
+
+<details class="tldr">
+<summary>TL;DR</summary>
+
+Before generating voices or rendering a full MP4, run `hyperframes snapshot --at ...` to capture a 4-frame contact sheet in five seconds at Rp0. Use it to verify camera distance, crowd contrast, and header clearance up front.
+
+</details>
+
+Waiting 40 seconds for a full render (or burning TTS quota) just to discover that a grab rail cuts across text or a crowd hides behind foreground shoulders slows iteration down. Build the silent 3D stage first, then grab one still per scene:
+
+```bash
+cd ~/github/shorts/videos/<slug>/build
+npx --yes hyperframes@0.9.30 snapshot --at 1.2,5.6,9.8,17.9 --no-end -o ../output/preview
+```
+
+Inspect `../output/preview/contact-sheet.jpg` immediately. Once framing, color-coded rooms, crowd density, and clean centered typography look right, lock the audio and wire the final timestamps.
+
+For multi-scene POV videos (such as four Jakarta transit cabins in `003-nyenggol-transport`), construct each color-coded cutaway cabin once inside `init()`, toggle visibility via `cabin.root.visible` inside `renderAt(t)`, and reuse the exact same scene code for a 1.5-second [flash-forward hook](../glossary/#flash-forward-hook) by remapping time at the top of `renderAt(rawT)` (`const isHook = rawT < 1.50; const t = isHook ? (18.25 + rawT) : (rawT - 1.50);`).
 
 ## Rendering fast with HyperFrames
 

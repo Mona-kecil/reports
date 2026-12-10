@@ -1,20 +1,69 @@
 {
   "title": "Faceless Short-Form Playbook",
-  "summary": "A zero-cost playbook for building a faceless 3D short-form channel from 0 followers to affiliate sales in Indonesia, written for both a human showrunner and a coding agent.",
-  "date": "2026-12-08",
-  "audience": "A solo builder with no video background, and the AI coding agent building videos with them. Everything runs at Rp0 during Phase 1 using premade CC0 3D assets, Fish Audio s3-pro-free (or Gemini Flash TTS), Three.js, and HyperFrames.",
+  "summary": "A zero-cost playbook for a faceless 3D short-form channel in Indonesia: skits and ads written as data, built by one shared engine, tuned by hand in a studio, and checked before anything ships.",
+  "date": "2026-12-10",
+  "audience": "A solo builder with no video background who directs the videos, and the AI coding agents that build them. Everything runs at Rp0 while prototyping: premade CC0 3D assets, Three.js, HyperFrames, a shared engine in the shorts repo, and a local studio. Paid voices come last.",
   "cover": {
     "color": "#26332d",
-    "note": "Field-tested workflow, December 2026"
+    "note": "Mona-kecil/shorts @ 4357115, Mona-kecil/hells-kitchen @ 50e9a2c"
   },
-  "sources": [],
-  "parts": ["Strategy", "The Studio Pipeline", "Operating Rules"],
+  "sources": [
+    {
+      "repo": "Mona-kecil/shorts",
+      "sha": "4357115520fdb5844c19174450585d842f7a0ae3",
+      "local": "~/github/shorts"
+    },
+    {
+      "repo": "Mona-kecil/hells-kitchen",
+      "sha": "50e9a2cd49a33c4757f47ac0ffcb3063b2750dfd",
+      "local": "~/github/hells-kitchen"
+    }
+  ],
+  "parts": [
+    "Strategy",
+    "The Studio Pipeline",
+    "Operating Rules"
+  ],
   "chapters": [
-    { "slug": "the-plan", "part": "Strategy", "title": "The two-phase strategy" },
-    { "slug": "story-and-script", "part": "Strategy", "title": "Stories, scripts, and show-don't-tell" },
-    { "slug": "voice-first", "part": "The Studio Pipeline", "title": "Voice acting with Fish Audio and Gemini TTS" },
-    { "slug": "glb-threejs-engine", "part": "The Studio Pipeline", "title": "Premade 3D assets in Three.js and HyperFrames" },
-    { "slug": "agent-runbook", "part": "Operating Rules", "title": "The 15-minute agent build loop" },
-    { "slug": "rules-and-growth", "part": "Operating Rules", "title": "Platform rules, monetization, and the first 30 days" }
+    {
+      "slug": "the-plan",
+      "part": "Strategy",
+      "title": "The two-phase strategy"
+    },
+    {
+      "slug": "story-and-script",
+      "part": "Strategy",
+      "title": "Stories, scripts, and what the cast can act"
+    },
+    {
+      "slug": "ads-as-the-joke",
+      "part": "Strategy",
+      "title": "Ads where the product is the joke"
+    },
+    {
+      "slug": "voice-first",
+      "part": "The Studio Pipeline",
+      "title": "Subtitles first, voices last"
+    },
+    {
+      "slug": "glb-threejs-engine",
+      "part": "The Studio Pipeline",
+      "title": "One engine, one data file per episode"
+    },
+    {
+      "slug": "the-studio",
+      "part": "The Studio Pipeline",
+      "title": "The studio: directing by hand"
+    },
+    {
+      "slug": "agent-runbook",
+      "part": "Operating Rules",
+      "title": "The agent build loop"
+    },
+    {
+      "slug": "rules-and-growth",
+      "part": "Operating Rules",
+      "title": "Platform rules, monetization, and the first 30 days"
+    }
   ]
 }

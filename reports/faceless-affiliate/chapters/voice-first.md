@@ -1,26 +1,28 @@
 ---
-summary: Lock the text script and 3D snapshot before spending TTS calls, then generate explosive Indonesian voice acting with Fish Audio s3-pro-free (or Gemini Flash TTS) and lock final camera cuts to measured WAV durations.
+summary: Judge every joke with subtitles and sound effects first, spend on voices only after the rough cut is approved, then generate Indonesian voice acting with Fish Audio or Gemini and let the episode follow the measured WAVs.
 ---
 
-Audio sets the pacing, camera cuts, and comedic timing of every short video. Two timing mistakes waste time or budget: animating a full final cut around robotic `espeak-ng` placeholders breaks every timestamp later, while calling paid or quota-limited TTS before finalizing the script burns credits on throwaway drafts. This chapter documents the exact zero-waste voice workflow using Fish Audio (`s3-pro-free` / `s3-pro`), Gemini 3.8 Flash TTS, and `ffmpeg`.
+Audio sets the pacing, camera cuts, and comedic timing of every short video. Two timing mistakes waste time or budget: animating a full final cut around robotic `espeak-ng` placeholders breaks every timestamp later, while calling paid or quota-limited TTS before the script is settled burns credits on throwaway drafts. This chapter covers the order that avoids both, the subtitles-only rough cut, and the voice workflow using Fish Audio (`s3-pro-free` / `s3-pro`), Gemini 3.8 Flash TTS, `edge-tts`, and `ffmpeg`.
 
-## Rule zero: lock script and 3D preview before calling TTS
+## Rule zero: subtitles first, voices last
 
 <details class="tldr">
 <summary>TL;DR</summary>
 
-Text edits and 5-second `hyperframes snapshot` 3D previews are free. Approve the script, scene order, and visual setup first, then spend TTS calls once on the final lines and time the final MP4 strictly to measured `ffprobe` WAV durations.
+Build every idea first as a rough cut with subtitles and sound effects only. It costs nothing and is enough to tell whether a joke works. Generate voices once, after the director approves, and let the episode follow the real voice lengths.
 
 </details>
 
-Never fire TTS API calls speculatively while the script or scene order is still changing. Follow this strict order:
+Never fire TTS API calls speculatively while the script or scene order is still changing. Follow this order:
 
-1. **Lock the text script and scene settings first (Rp0).** Agree on every line, comedic beat, and scene order in plain text.
-2. **Verify the 3D framing with a silent [snapshot preview](../glossary/#snapshot-preview) (Rp0).** Run `hyperframes snapshot` to inspect camera distance, crowd density, and clean typography before generating any audio.
-3. **Generate real voices once on the locked lines.** Audition free catalog samples first if casting new voices, generate every line, listen to every WAV, strip excess silence, and measure exact durations with `ffprobe`.
-4. **Sync final animation and subtitle timestamps to the measured WAVs.** Never time a final MP4 against `espeak-ng` or guessed durations.
+1. **Lock the text script (Rp0).** Agree on every line, comedic beat, and scene order in plain text.
+2. **Build a subtitles-only rough cut (Rp0).** Write each line as a cue, a subtitle with a start and a length but no audio, and add sound effects. Check the framing with a [snapshot preview](../glossary/#snapshot-preview), then render. The soap-opera hair-tonic ad was judged the funniest of three tests in exactly this form, with no voice at all.
+3. **Generate real voices once, after approval.** Audition free catalog samples first if casting new voices, generate every approved line, listen to every WAV, and strip excess silence.
+4. **Let the episode follow the WAVs.** Swap each cue for a line that points at its WAV. The build measures each file, and times written relative to a line, such as "0.092 seconds after line s1a ends", move with it. Never time a final MP4 against `espeak-ng` or guessed durations.
 
-Keep all voice files inside `videos/<slug>/build/assets/voice/` as 48 kHz mono WAV files normalized to `-14` [LUFS](../glossary/#lufs). Matching sample rate and loudness prevents audio drift and quiet dialogue when HyperFrames assembles the MP4.
+Keep voice files in the episode's `assets/audio/` folder as 48 kHz mono WAV files normalized to `-14` [LUFS](../glossary/#lufs). Matching sample rate and loudness prevents audio drift and quiet dialogue when HyperFrames assembles the MP4.
+
+TTS spending needs the owner's approval in this channel. The shorts rulebook says it directly: with no approval or no key, ship subtitles and sound effects only, or use keyless `edge-tts` as a stand-in and say that it is one.
 
 ## Primary engine: Fish Audio (`s3-pro-free` and `s3-pro`)
 
@@ -108,16 +110,16 @@ ffmpeg -y -f lavfi -i "aevalsrc=exprs='0.45*sin(2*PI*(320+2400*t)*t)*exp(-18*t)'
 
 Leave background music out of the rendered MP4 if you plan to pick a low-volume trending sound inside TikTok at upload (around 10% volume under the voice). Keeping the master file clean lets you reuse the same MP4 across Reels and Shorts without music copyright flags.
 
-## Fast fallback: scriptable edge-tts for explainers
+## Free stand-in: edge-tts for prototypes and explainers
 
 <details class="tldr">
 <summary>TL;DR</summary>
 
-When you make a fast informational product explainer that needs no acting, use edge-tts with Microsoft's Indonesian neural voices. Fix English chemical names phonetically in the TTS text while keeping proper spelling in subtitles.
+When a rough cut needs voices to be judged, or a product explainer needs no acting, use edge-tts with Microsoft's Indonesian neural voices. It needs no key. Fix English chemical names phonetically in the TTS text while keeping proper spelling in subtitles.
 
 </details>
 
-For straightforward factual explainers (such as Phase 2 product mechanism clips), `edge-tts` runs with zero API key and zero rate limits through `uvx`.
+`edge-tts` runs with no API key through `uvx`. It works for two jobs. One is a stand-in voice for a prototype: the helmet hair-tonic test was voiced this way for free, with pitch and speed changed per character, and it was good enough to judge the concept though flatter than Fish Audio. The other is a plain factual explainer, such as a Phase 2 product mechanism clip.
 
 ```bash
 uvx edge-tts \

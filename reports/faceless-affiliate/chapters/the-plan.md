@@ -1,5 +1,5 @@
 ---
-summary: Grow from 0 to 600 followers with pure relatable 3D skits first, unlock the TikTok Shop yellow cart, and then blend engagement with affiliate selling at zero extra budget.
+summary: Grow from 0 to 600 followers with relatable 3D skits, unlock the TikTok Shop yellow cart, then sell inside the jokes, using a shared engine and a studio that keep every video cheap to make and change.
 ---
 
 Building a faceless short-form channel from zero followers fails when you treat day one like a product commercial. On TikTok Shop Indonesia, you cannot attach a third-party [yellow cart](../glossary/#yellow-cart) until you hit 600 followers anyway. This chapter lays out the two-phase strategy that matches how TikTok actually distributes video, and explains every dead-end approach we tested and dropped.
@@ -31,7 +31,7 @@ Cross-post every rendered vertical MP4 natively to TikTok, Instagram Reels, and 
 <details class="tldr">
 <summary>TL;DR</summary>
 
-We dropped hand-coded 3D sculpting, slow Blender renders, rigid multi-stage director skills, robotic placeholder voices, and low-commission shampoo ads. Each one slowed production without improving retention.
+We dropped hand-coded 3D sculpting, slow Blender renders, heavy director workflows, robotic placeholder voices, copying a hand-written page for every episode, jokes that need faces, and low-commission products. Each one slowed production or fell flat on screen.
 
 </details>
 
@@ -42,6 +42,9 @@ Before landing on the current studio workflow, we built real test videos in `~/g
 - **Heavy multi-stage director skills.** Agency-style director workflows force separate gates for briefs, style galleries, multi-option stills, storyboard pin-notes, and motion specs. That ceremony fits bespoke client commercials, whereas daily short-form content wins on shipping volume and reading real viewer retention.
 - **Timing animation to robotic placeholder audio.** Building an entire cut around `espeak-ng` produced a dragged-out 31.5-second draft. Swapping in natural Indonesian speech broke every single timestamp because real delivery runs much faster and has uneven comedic pauses. Generate the real voice before locking final edit timings, covered in [Voice acting with Fish Audio and Gemini TTS](../voice-first/).
 - **Generating TTS before locking the text script and 3D setup.** Firing voice API calls speculatively before agreeing on dialogue or scene order burns quota and prepayment credits on throwaway drafts. Lock the text script and verify a free 5-second [snapshot preview](../glossary/#snapshot-preview) of the 3D scene first, then spend TTS calls once on the final lines.
+- **Copying a hand-written page for every episode.** The first episodes were each one `index.html` of about 600 lines, copied from the last episode and edited. Each cut time was typed five to nine times across two clocks, so every change risked breaking something else. Each episode is now a short data file and one shared engine builds it, covered in [One engine, one data file per episode](../glb-threejs-engine/).
+- **Jokes that need a face.** A hair-tonic ad built around a disgusted face and a bad smell fell flat, because Kenney characters have painted faces that cannot move. The soap-opera version, where the joke is the ad break itself, was the funniest. Write jokes that bodies, cuts and dialogue can carry, covered in [Ads where the product is the joke](../ads-as-the-joke/).
+- **Directing through chat alone.** Notes like "too fast" or "camera too close" went through an agent, a code edit and a render each time. A local studio now lets the director fix timing, volume and camera by hand, covered in [The studio: directing by hand](../the-studio/).
 - **Starting with tiny-commission products.** Spending hours animating a Rp39,000 shampoo at 5% commission pays Rp1,750 per sale, which needs about 570 sales to earn Rp1,000,000. Once Phase 2 begins, prioritize Rp80,000 to Rp250,000 gadgets, home goods, or hygiene items paying Rp10,000 to Rp25,000 per order.
 
 ## The zero-budget studio stack
@@ -64,22 +67,27 @@ You do not need paid subscriptions, paid stock libraries, or expensive video gen
 | 3D cast | Kenney Mini Characters 2.0 (CC0 `.glb`) | Rp0 | Rp0 | 43 smooth models, 32 built-in animations each, cohesive look |
 | 3D rooms and props | Quaternius CC0 packs (`house_interior_pack`, `animals_pack`) | Rp0 | Rp0 | Instant offices, bathrooms, desks, lamps, and monsters |
 | Compositor and render | Three.js inside HyperFrames + `ffmpeg` | Rp0 | Rp0 | 5-second [snapshot previews](../glossary/#snapshot-preview) and deterministic 1080 by 1920 MP4s in under 45 seconds |
+| Engine | `engine/` in the shorts repo | Rp0 | Rp0 | Builds every episode from one data file, checks it, and is proved against the finished videos after every change |
+| Studio | `studio` command from the hells-kitchen repo | Rp0 | Rp0 | The director tunes timing, volume and camera by hand and renders |
+| Prototype voice | Subtitles only, or keyless `edge-tts` | Rp0 | Rp0 | Judge a joke before paying for voices |
 
-Every piece in that table is replaceable later, yet nothing blocks you from posting daily right now. Keep the channel manual and copy-pasteable for your first 5 to 10 videos before writing any automation wrapper.
+Every piece in that table is replaceable later, yet nothing blocks you from posting daily right now. The old advice was to stay manual for the first 5 to 10 videos. In practice the copied pages turned fragile after three episodes and a dozen experiments, so the shared engine came early, and it was proved to rebuild the hit episode before anything else changed.
 
 ## How the human and agent split the work
 
 <details class="tldr">
 <summary>TL;DR</summary>
 
-The human owns taste, story selection, posting, and reading analytics. The coding agent owns scripting, voice generation, 3D scene assembly, rendering, and visually inspecting every frame before handoff.
+The human picks stories, approves scripts, tunes timing, sound and camera in the studio, approves any spending, posts, and reads analytics. Agents write the episode file, build, render, and check every frame before handoff.
 
 </details>
 
 Clear ownership stops endless back-and-forth chat loops.
 
-- **The human showrunner decides** which Threads story or product to pick, approves the text script and 3D snapshot preview before TTS runs, auditions free voice samples if casting new characters, downloads any gated CC0 zip packs (such as Kenney packs) into the shared library, posts the final MP4 natively to each platform, and reports 24-hour retention numbers.
-- **The coding agent executes** dialogue tightening, 3D scene setup and free `hyperframes snapshot` previews, Fish Audio or Gemini TTS generation on the locked script, audio listening checks, HyperFrames rendering, and frame-by-frame visual inspection of the rendered MP4 before presenting it.
+- **The human director decides** which Threads story or product to pick, approves the text script before anything is built, watches rough cuts, nudges timing, volume and camera in the studio, approves any paid voice generation, downloads any gated CC0 zip packs (such as Kenney packs) into the shared library, posts the final MP4 natively to each platform with the AI label on, and reports 24-hour retention numbers.
+- **The coding agent executes** dialogue tightening, the episode file, builds and free `hyperframes snapshot` previews, subtitles-only rough cuts, voice generation on the approved script, renders, and frame-by-frame inspection of the rendered MP4 before presenting it. It touches the shared engine only to add a general feature a script needs.
+
+If you cannot picture what the engine can do, you cannot direct it. Ask an agent for a map of an existing episode, such as [notes/003-scene-map.md](https://github.com/Mona-kecil/shorts/blob/4357115520fdb5844c19174450585d842f7a0ae3/notes/003-scene-map.md), or build two or three rough versions of an idea side by side and watch them.
 
 For the exact command-by-command workflow the agent follows on every episode, read [The 15-minute agent build loop](../agent-runbook/).
 

@@ -1,0 +1,23 @@
+{
+  "title": "Hyperliquid in 60 Seconds",
+  "summary": "A field guide to building a morning market briefing, with a tour of the apps worth studying and a two-weekend plan to test what readers actually remember.",
+  "date": "2026-12-13",
+  "audience": "A product engineer who follows financial markets and wants to build a useful read-only app on Hyperliquid.",
+  "cover": {
+    "color": "#183D52",
+    "note": "Market intelligence · Product research"
+  },
+  "sources": [
+    {
+      "repo": "Mona-kecil/pay-contracts",
+      "sha": "e865ec0309d9db012c8f213719a64fced838a353",
+      "local": "~/github/pay-contracts"
+    }
+  ],
+  "parts": ["The briefing"],
+  "chapters": [
+    { "slug": "morning", "part": "The briefing", "title": "What changed while you were away?" },
+    { "slug": "apps", "part": "The briefing", "title": "A field guide to the apps" },
+    { "slug": "prototype", "part": "The briefing", "title": "Two weekends to test the idea" }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Clef and Clairic",
+  "summary": "How Cloudflare's open-weight decision and extraction models skip chat generation, what runs inside their neural heads, and how to ship them on Workers AI.",
+  "date": "2026-12-15",
+  "audience": "Engineers building classification, routing, or extraction pipelines on Cloudflare Workers who want to understand Clef and Clairic from the weights up.",
+  "cover": {
+    "color": "#2B3A42",
+    "note": "Cloudflare System One · Architecture & Workers AI guide"
+  },
+  "sources": [
+    {
+      "repo": "Mona-kecil/fud",
+      "sha": "14d119e47201b47d83dbb4e6a78df817204017bd",
+      "local": "~/github/fud"
+    }
+  ],
+  "parts": [
+    "How they work",
+    "Shipping on Workers AI"
+  ],
+  "chapters": [
+    {
+      "slug": "system-one",
+      "part": "How they work",
+      "title": "Why skip token generation"
+    },
+    {
+      "slug": "inside-clef",
+      "part": "How they work",
+      "title": "Inside Clef's joint schema head"
+    },
+    {
+      "slug": "inside-clairic",
+      "part": "How they work",
+      "title": "Inside Clairic's hybrid extractor"
+    },
+    {
+      "slug": "workers-ai",
+      "part": "Shipping on Workers AI",
+      "title": "Getting started on Cloudflare Workers AI"
+    }
+  ]
+}

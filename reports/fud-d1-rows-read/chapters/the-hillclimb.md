@@ -122,6 +122,29 @@ We evaluated an eighth step: adding five IDR counter columns to `ownerDailySpend
 
 The remaining tradeoff is straightforward and documented in [PR #32](https://github.com/Mona-kecil/fud/pull/32). Pulling raw IDR rows into Worker memory for a single `askAgent` turn costs roughly 170 KB at 2,800 rows (well inside Cloudflare Workers' 128 MB isolate limit). If an Owner grows past roughly 15,000 transactions across several years, adding monthly payee rollups or daily IDR counters becomes the right next step.
 
+## Verified in live production
+
+<details class="tldr">
+<summary>TL;DR</summary>
+
+After merging PR #32, applying migration 0014, and deploying `fud-api`, five live Tanya Fud turns read 16,510 rows total (3,302 rows per turn, down 98.95% from the 313,784 production average and 99.77% below Turn 11).
+
+</details>
+
+Once [PR #32](https://github.com/Mona-kecil/fud/pull/32) squash-merged into `t3/ui-ux-dashboard-polish` ([commit 198cb56](https://github.com/Mona-kecil/fud/commit/198cb56)), we applied [migrations/0014_payees_own_index.sql](https://github.com/Mona-kecil/fud/blob/327cdf1dbf8eb3d4f21dc0290257b9bb9f8684da/migrations/0014_payees_own_index.sql#L1) to production D1 (`fud`) and deployed `fud-api` (`Version ID: ef99558a-04ed-4adf-81c2-faf53b941847`). Michael ran five real spending questions against the live 2,759-transaction ledger between 12:27 and 12:33 WIB (`chatTurns` 13 through 17, producing 7, 2, 1, 3, and 8 evidence blocks, matching the query depth of the pre-fix turns).
+
+| Production window (`apiMetrics`) | Turns | Queries | Total rows read | Rows / turn | Rows / query |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before: Dec 14 19:00 WIB | 10 | 295 | 2,209,119 | 220,912 | 7,489 |
+| Before: Dec 15 01:00 WIB (Turn 11) | 1 | 41 | 1,439,389 | 1,439,389 | 35,107 |
+| Before: Dec 15 02:00 WIB (Turn 12) | 1 | 35 | 116,901 | 116,901 | 3,340 |
+| **Before total (12 turns)** | **12** | **371** | **3,765,409** | **313,784** | **10,149** |
+| **After deploy: Dec 15 12:00 WIB** | **5** | **88** | **16,510** | **3,302** | **188** |
+
+In live production, average rows read per turn fell 98.95% (95x fewer rows than the pre-fix average, and 99.77% below Turn 11's 1.44 million-row spike). Average rows read per SQL query dropped 98.15% from 10,149 to 187.6, and SQL queries per turn dropped 43.1% from 30.9 to 17.6. All five completed turns finished under 30 seconds (one in 4 to 8 seconds, two in 8 to 15 seconds, two in 15 to 30 seconds).
+
+The same post-deploy hour also recorded `errors = 5` on `POST /ai/chat`. Cross-checking `aiUsage` for `2026-12-15` confirmed `calls = 39`, `completed = 34`, and `failed = 5`, isolating all five errors to upstream Sumopod/DeepSeek provider failures (including one timeout past 30 seconds) rather than the new query engine.
+
 ## Try it
 
 <details class="tldr">

@@ -1,0 +1,40 @@
+{
+  "title": "Two Million Rows for One User",
+  "summary": "How twelve AI chat turns burned 3.77 million Cloudflare D1 row reads for one user, who missed it across four models and one human, and how we cut it by 99.92%.",
+  "date": "2026-12-15",
+  "audience": "Engineers building multi-tenant apps or AI query tools on Cloudflare D1 and SQLite who want to avoid hidden row-read explosions and multi-agent blind spots.",
+  "cover": {
+    "color": "#5B2323",
+    "note": "Mona-kecil/fud @ 327cdf1 · Postmortem & hillclimb"
+  },
+  "sources": [
+    {
+      "repo": "Mona-kecil/fud",
+      "sha": "327cdf1dbf8eb3d4f21dc0290257b9bb9f8684da",
+      "local": "~/github/fud"
+    }
+  ],
+  "parts": ["The incident and the fix"],
+  "chapters": [
+    {
+      "slug": "the-spike",
+      "part": "The incident and the fix",
+      "title": "How one user burned 3.77 million D1 reads"
+    },
+    {
+      "slug": "who-missed-it",
+      "part": "The incident and the fix",
+      "title": "Blame, honestly assigned"
+    },
+    {
+      "slug": "the-hillclimb",
+      "part": "The incident and the fix",
+      "title": "Seven iterations from 15.48M to 12,934"
+    },
+    {
+      "slug": "d1-rules",
+      "part": "The incident and the fix",
+      "title": "What Cloudflare D1 actually bills"
+    }
+  ]
+}

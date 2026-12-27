@@ -32,7 +32,7 @@ When the owner asks you to "write up", "research", "make a report on", or "expla
 
 ## Freestyle pages
 
-Not every write-up has to be a book. When the owner asks for a freestyle page, build it as its own `src/pages/<slug>/index.astro` with its own styles, and add an entry to `src/standalone/pages.ts` so the library and the Open Graph image pick it up. `docs/writing.md` does not apply to these pages. The numbers must still be real, and the repo is public, so never name the owner's private repositories. `src/pages/welding/` is the first one.
+Not every write-up has to be a book. When the owner asks for a freestyle page, build it as its own `src/pages/<slug>/index.astro` with its own styles, and add an entry to `src/standalone/pages.ts` so the library and the Open Graph image pick it up. `docs/writing.md` does not apply to these pages. The numbers must still be real, and the repo is public, so never name the owner's private repositories. `src/pages/wielding/` is the first one.
 
 ## Traps this repo has already hit
 

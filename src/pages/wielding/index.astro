@@ -1,14 +1,15 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
-import repos from '../../standalone/welding.json';
+import repos from '../../standalone/wielding.json';
+import people from '../../standalone/wielding-people.json';
 import { STANDALONE } from '../../standalone/pages';
 
-const page = STANDALONE.find((p) => p.slug === 'welding')!;
-const url = new URL('/welding/', Astro.site);
-const image = new URL('/og/welding.png', Astro.site);
+const page = STANDALONE.find((p) => p.slug === 'wielding')!;
+const url = new URL('/wielding/', Astro.site);
+const image = new URL('/og/wielding.png', Astro.site);
 const n = (v: number) => v.toLocaleString('en-US');
 
-const joints = [
+const pairs = [
   {
     a: ['8 minutes', 'from opening a PR to merging it, at the median, for the opencode team.'],
     m: ['8 minutes', 'for me too. Speed is not the difference.'],
@@ -48,17 +49,17 @@ const joints = [
 ];
 
 const gh = (repo: string, path = '') => `https://github.com/${repo}${path}`;
-const leash = [
-  { s: 'a', repo: 'anomalyco/darkline', rule: 'Ask before pushing, opening a PR, or merging.', fact: 'The agent waits for a person. After the yes it moves fast: the median PR is open for under two minutes.' },
-  { s: 'a', repo: 'anomalyco/tear', rule: 'Every check must be seen to fail.', fact: 'One maintainer merged all of the last 82 PRs and approved 78 of them.' },
-  { s: 'a', repo: 'anomalyco/blood', rule: 'Wait for review and green CI before merging.', fact: 'A merge queue and one required gate. The median PR takes 46 minutes.' },
+const leash: { s: string; repo: string; by?: string; rule: string | null; fact: string }[] = [
+  { s: 'a', repo: 'anomalyco/darkline', by: 'Sebastian Herrlinger', rule: 'Ask before pushing, opening a PR, or merging.', fact: 'The agent waits for a person. After the yes it moves fast: the median PR is open for under two minutes.' },
+  { s: 'a', repo: 'anomalyco/tear', by: 'James Long', rule: 'Every check must be seen to fail.', fact: 'One maintainer merged all of the last 82 PRs and approved 78 of them.' },
+  { s: 'a', repo: 'anomalyco/blood', by: 'Kit Langton', rule: 'Wait for review and green CI before merging.', fact: 'A merge queue and one required gate. The median PR takes 46 minutes.' },
   { s: 'm', repo: 'Mona-kecil/berang', rule: 'Model first.', fact: 'A formal model comes before the code, and CI checks it. My tightest repo.' },
-  { s: 'a', repo: 'anomalyco/opencode', rule: 'Run checks and guardrails once, when preparing a PR.', fact: 'Three checks must pass. Then the author merges.' },
+  { s: 'a', repo: 'anomalyco/opencode', by: 'Dax Raad', rule: 'Run checks and guardrails once, when preparing a PR.', fact: 'Three checks must pass. Then the author merges.' },
   { s: 'm', repo: 'Mona-kecil/vibe-idx', rule: 'Do not reinterpret silently.', fact: 'One required check, and the agent must stop when I use a word the glossary defines differently.' },
-  { s: 'a', repo: 'anomalyco/hokum', rule: 'Move fast and fix forward: merge once it compiles.', fact: 'Half of the PRs merge in under a minute.' },
-  { s: 'a', repo: 'anomalyco/spaceman', rule: 'Agents merge their own Spaceman PRs and redeploy without asking.', fact: 'The median PR is open for 30 seconds.' },
+  { s: 'a', repo: 'anomalyco/hokum', by: 'Dax Raad', rule: 'Move fast and fix forward: merge once it compiles.', fact: 'Half of the PRs merge in under a minute.' },
+  { s: 'a', repo: 'anomalyco/spaceman', by: 'Kit Langton', rule: 'Agents merge their own Spaceman PRs and redeploy without asking.', fact: 'The median PR is open for 30 seconds.' },
   { s: 'm', repo: 'Mona-kecil/daywell', rule: null, fact: 'No rule file, no CI, 138 commits straight to main. It does have 141 test files.' },
-  { s: 'a', repo: 'anomalyco/browser-control', rule: 'Commit and push straight to `main`, no PRs.', fact: 'It goes on: "Merge any open PR without asking."' },
+  { s: 'a', repo: 'anomalyco/browser-control', by: 'Kit Langton', rule: 'Commit and push straight to `main`, no PRs.', fact: 'It goes on: "Merge any open PR without asking."' },
 ];
 
 const plan = [
@@ -109,7 +110,7 @@ const named: Record<string, [number, number, string]> = {
     <nav><a href="/">Reports</a></nav>
 
     <header class="wrap">
-      <h1>Welding agents</h1>
+      <h1>Wielding agents</h1>
       <p class="lede">
         How Anomaly, the team behind opencode, builds with AI agents, next to how I do. I measured every repo on both
         sides over the last 90 days. We merge at the same speed. The difference is in the checks: they automate theirs, and I
@@ -118,14 +119,14 @@ const named: Record<string, [number, number, string]> = {
     </header>
 
     <main>
-      <section class="joint wrap" aria-label="Anomaly and my repos side by side">
-        <div class="seam" aria-hidden="true"><canvas></canvas></div>
-        <div class="row plates">
+      <section class="pair wrap" aria-label="Anomaly and my repos side by side">
+        <div class="cord" aria-hidden="true"><canvas></canvas></div>
+        <div class="row heads">
           <div class="side a"><h2>Anomaly</h2><p>105 public repos, 66 of them active. 49,309 commits.</p></div>
           <div class="side m"><h2>Me</h2><p>65 repos, 24 of them active. 967 commits.</p></div>
         </div>
         {
-          joints.map(({ a, m }) => (
+          pairs.map(({ a, m }) => (
             <div class="row">
               <div class="side a"><strong>{a[0]}</strong><p>{a[1]}</p></div>
               <div class="side m"><strong>{m[0]}</strong><p>{m[1]}</p></div>
@@ -147,10 +148,45 @@ const named: Record<string, [number, number, string]> = {
                 <a href={gh(l.repo)}>{l.repo.split('/')[1]}</a>
                 <div>
                   {l.rule && <q>{l.rule.replaceAll('`', '')}</q>}
-                  <p>{l.fact}</p>
+                  <p>{l.fact}{l.by && ` Rule added by ${l.by}.`}</p>
                 </div>
               </li>
             ))
+          }
+        </ol>
+      </section>
+
+      <section class="wrap">
+        <h2>The people behind the rules</h2>
+        <p class="intro">
+          Part of the variety is personal. These are nine of the most active people at Anomaly, and me. Each dot is a repo,
+          placed by how much of that person's work there came through a PR. If style were only personal, each row would be
+          one tight cluster. Most are spread wide: the same person holds the agent differently in each project.
+        </p>
+        <ol class="people">
+          {
+            people.map((p) => {
+              const by = [...p.dots].sort((a, b) => Number(a[1]) - Number(b[1]));
+              const [low, high] = [by[0], by[by.length - 1]];
+              return (
+                <li class={p.s}>
+                  <div>
+                    <h3><a href={gh(p.login)}>{p.name}</a></h3>
+                    <p>{p.note}</p>
+                  </div>
+                  <div>
+                    <div class="strip" role="img" aria-label={`Share through PRs: ${by.map(([r, v]) => `${r} ${v}%`).join(', ')}`}>
+                      {by.map(([r, v]) => <i style={`left:${v}%`} title={`${r}: ${v}% through PRs`} />)}
+                    </div>
+                    <div class="ends" aria-hidden="true">
+                      {Number(high[1]) - Number(low[1]) >= 30 && <span style={`margin-left:${Math.max(0, Number(low[1]) - 5)}%`}>{low[0]} {low[1]}%</span>}
+                      <span class="high">{high[0]} {high[1]}%</span>
+                    </div>
+                    <p class="facts">{n(p.commits)} commits in {p.repos} repos. {p.tests}% touch a test. Median PR: {p.lines} lines.</p>
+                  </div>
+                </li>
+              );
+            })
           }
         </ol>
       </section>
@@ -183,7 +219,7 @@ const named: Record<string, [number, number, string]> = {
       </section>
 
       <section class="wrap">
-        <h2>What I would change in my shop</h2>
+        <h2>What I would change</h2>
         <ol class="plan">
           {plan.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
         </ol>
@@ -240,6 +276,8 @@ const named: Record<string, [number, number, string]> = {
           <li>A busy repo has at least 20 commits in those 90 days. That is 42 of theirs and 10 of mine.</li>
           <li>For Anomaly, a commit came through a PR if its title ends in a PR number, so the real share may be a little higher. For mine I asked GitHub.</li>
           <li>The opencode PR numbers cover the 1,117 PRs merged from 20 to 27 December. The 8 minutes is for team members only. My PR numbers cover all 90 days.</li>
+          <li>People are matched by the GitHub account on each commit. Much of this code is written by agents, so a name means who answers for a commit, not who typed it. A dot needs at least 20 commits. PR sizes come from the latest PRs in each repo, not all of them.</li>
+          <li>"Rule added by" is whoever first committed that sentence to the rule file.</li>
           <li>I can only see what is on GitHub. If they review each other's work in chat or on calls, it does not show here.</li>
           <li>"CI" means a GitHub Actions workflow in the repo. "Rule file" means an AGENTS.md or CLAUDE.md.</li>
           <li>"Touch tests" means the commit changed a test file. It says nothing about whether the test is any good.</li>
@@ -248,40 +286,45 @@ const named: Record<string, [number, number, string]> = {
     </main>
 
     <script>
-      const seam = document.querySelector<HTMLElement>('.seam')!;
-      const canvas = seam.querySelector('canvas')!;
+      const cord = document.querySelector<HTMLElement>('.cord')!;
+      const canvas = cord.querySelector('canvas')!;
       const ctx = canvas.getContext('2d')!;
       const still = matchMedia('(prefers-reduced-motion: reduce)');
-      // Heat tints of steel, from cold metal to the molten tip.
-      const tints = ['#7f8a94', '#6f87a3', '#5d78ad', '#7a65a3', '#a06a4c', '#cf9a3c', '#f0b64a', '#ff7a2b'];
-      const step = 9;
+      const pitch = 22;
       let laid = 0, target = 0, raf = 0;
 
+      // A cord wound like the grip on a handle: one strand in each side's color.
       function draw() {
-        const w = seam.clientWidth, h = seam.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+        const w = cord.clientWidth, h = cord.clientHeight, dpr = Math.min(devicePixelRatio, 2);
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
         }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
-        const cx = w / 2, rx = Math.min(13, w / 2 - 2);
-        const gap = getComputedStyle(document.documentElement).getPropertyValue('--gap');
-        ctx.fillStyle = gap;
+        const css = getComputedStyle(document.documentElement);
+        const color = (name: string) => css.getPropertyValue(name).trim();
+        const strands = [color('--a'), color('--m')];
+        const cx = w / 2, half = Math.min(9, w / 2 - 4);
+        ctx.fillStyle = color('--gap');
         ctx.fillRect(cx - 1.5, 0, 3, h);
-        const count = Math.floor(laid / step), full = laid >= h - step;
-        for (let i = 0; i < count; i++) {
-          const back = full || still.matches ? 99 : count - 1 - i;
-          const tint = tints[Math.max(0, 7 - Math.floor(back / 2.4))];
-          const wob = Math.sin(i * 12.9898) * 0.9;
-          ctx.beginPath();
-          ctx.ellipse(cx + wob * 0.6, i * step + 9, rx + wob, 9, 0, 0, Math.PI * 2);
-          ctx.fillStyle = tint;
-          ctx.fill();
-          ctx.lineWidth = 1.25;
-          ctx.strokeStyle = 'rgba(12,16,20,.38)';
-          ctx.stroke();
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, w, laid);
+        ctx.clip();
+        ctx.lineCap = 'round';
+        for (let i = -1; i * (pitch / 2) < laid + pitch; i++) {
+          const y = i * (pitch / 2);
+          for (const [width, stroke] of [[11, color('--panel')], [8, strands[Math.abs(i) % 2]]] as const) {
+            ctx.beginPath();
+            ctx.moveTo(cx - half, y + 6);
+            ctx.bezierCurveTo(cx - half / 3, y + 6, cx + half / 3, y - 6, cx + half, y - 6);
+            ctx.lineWidth = width;
+            ctx.strokeStyle = stroke;
+            ctx.stroke();
+          }
         }
+        ctx.restore();
       }
       function tick() {
         raf = 0;
@@ -291,14 +334,14 @@ const named: Record<string, [number, number, string]> = {
         if (laid !== target) raf = requestAnimationFrame(tick);
       }
       function aim() {
-        const h = seam.clientHeight;
-        // The weld only moves forward: scrolling back up does not undo it.
-        target = still.matches ? h : Math.min(h, Math.max(target, innerHeight * 0.72 - seam.getBoundingClientRect().top));
+        const h = cord.clientHeight;
+        // The cord only winds forward: scrolling back up does not undo it.
+        target = still.matches ? h : Math.min(h, Math.max(target, innerHeight * 0.72 - cord.getBoundingClientRect().top));
         if (still.matches) laid = target;
         if (!raf) raf = requestAnimationFrame(tick);
       }
       addEventListener('scroll', aim, { passive: true });
-      new ResizeObserver(aim).observe(seam);
+      new ResizeObserver(aim).observe(cord);
       aim();
 
       const tip = document.querySelector<HTMLElement>('.tip')!;
@@ -369,26 +412,26 @@ const named: Record<string, [number, number, string]> = {
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   nav { padding: 20px; font-size: 15px; }
   h1, h2, h3, strong { font-stretch: 118%; text-wrap: balance; }
-  h1 { font-size: clamp(44px, 10.5vw, 124px); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; padding-top: clamp(24px, 6vw, 72px); }
+  h1 { font-size: clamp(44px, 9.6vw, 118px); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; padding-top: clamp(24px, 6vw, 72px); }
   h2 { font-size: clamp(27px, 4vw, 42px); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; }
   h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
   .lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; max-width: 36em; margin: 28px 0 clamp(40px, 7vw, 80px); color: var(--soft); text-wrap: pretty; }
   .intro { max-width: 40em; margin-top: 14px; color: var(--soft); text-wrap: pretty; }
   main > section + section { margin-top: clamp(88px, 13vw, 160px); }
 
-  .joint { position: relative; }
-  .seam { position: absolute; inset: 0 auto 0 50%; width: 32px; margin-left: -16px; }
-  .seam canvas { width: 100%; height: 100%; display: block; }
+  .pair { position: relative; }
+  .cord { position: absolute; inset: 0 auto 0 50%; width: 32px; margin-left: -16px; }
+  .cord canvas { width: 100%; height: 100%; display: block; }
   .row { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); }
   .row + .row { border-top: 1px solid var(--line); }
   .side { padding: 34px 52px 36px 32px; }
   .side.m { padding: 34px 32px 36px 52px; }
   .side p { color: var(--soft); max-width: 27em; text-wrap: pretty; }
   .side strong { display: block; font-size: clamp(25px, 3.5vw, 38px); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
-  .plates .side { padding-block: 40px; }
-  .plates h2 { margin-bottom: 10px; }
-  .plates h2::before, .key::before { content: ''; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0.1em; background: var(--a); }
-  .plates .m h2::before, .key.m::before { background: var(--m); }
+  .heads .side { padding-block: 40px; }
+  .heads h2 { margin-bottom: 10px; }
+  .heads h2::before, .key::before { content: ''; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0.1em; background: var(--a); }
+  .heads .m h2::before, .key.m::before { background: var(--m); }
 
   .leash, .plan { list-style: none; padding: 0; margin-top: 36px; }
   .leash li { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -398,6 +441,17 @@ const named: Record<string, [number, number, string]> = {
   .leash q { font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
   .leash q + p { margin-top: 6px; }
   .leash p { color: var(--soft); }
+
+  .people { list-style: none; padding: 0; margin-top: 36px; }
+  .people li { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; padding: 24px 0 26px; border-top: 1px solid var(--line); }
+  .people p { color: var(--soft); margin-top: 6px; text-wrap: pretty; }
+  .strip { position: relative; height: 14px; margin: 8px 7px 0; }
+  .strip::before { content: ''; position: absolute; inset: 6.5px -7px auto; height: 1px; background: var(--line); }
+  .strip i { position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--a); border: 2px solid var(--bg); }
+  .m .strip i { background: var(--m); }
+  .ends { display: flex; justify-content: space-between; font-size: 14.5px; margin-top: 3px; }
+  .ends .high { margin-left: auto; }
+  .people .facts { font-size: 15px; margin-top: 8px; }
 
   figure { background: var(--panel); padding: 24px; margin-top: 32px; }
   .legend { display: flex; gap: 20px; font-size: 15px; margin-bottom: 10px; }
@@ -447,15 +501,16 @@ const named: Record<string, [number, number, string]> = {
 
   @media (max-width: 720px) {
     nav { padding: 16px 20px; }
-    .seam { left: 0; margin-left: 0; width: 28px; }
+    .cord { left: 0; margin-left: 0; width: 28px; }
     .row { grid-template-columns: 1fr; margin-left: 14px; }
     .side, .side.m { padding: 24px 18px 14px 34px; }
     .side.m { padding: 0 18px 26px 34px; }
-    .plates .side { padding-block: 26px 14px; }
-    .plates .side.m { padding-block: 8px 26px; }
+    .heads .side { padding-block: 26px 14px; }
+    .heads .side.m { padding-block: 8px 26px; }
     .side strong::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; vertical-align: 0.14em; background: var(--a); }
     .side.m strong::before { background: var(--m); }
     .leash li { grid-template-columns: 1fr; gap: 8px; }
+    .people li { grid-template-columns: 1fr; gap: 10px; }
     figure { padding: 18px 14px; }
     .plot { overflow-x: auto; }
     .plot svg { width: 720px; }

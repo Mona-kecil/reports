@@ -1,0 +1,430 @@
+[
+ {
+  "s": "a",
+  "login": "Hona",
+  "name": "Luke Parker",
+  "commits": 14981,
+  "repos": 18,
+  "tests": 43,
+  "lines": 208,
+  "note": "The most commits of anyone. Wrote the rule that bans tests in strobe, yet 76% of their rune commits touch one.",
+  "dots": [
+   [
+    "rune",
+    100
+   ],
+   [
+    "opencode-rune",
+    73
+   ],
+   [
+    "opencode",
+    100
+   ],
+   [
+    "strobe",
+    1
+   ],
+   [
+    "hex",
+    99
+   ],
+   [
+    "psychoscript",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "kitlangton",
+  "name": "Kit Langton",
+  "commits": 8527,
+  "repos": 26,
+  "tests": 64,
+  "lines": 512,
+  "note": "Sets the leash per project. In blood the agent waits for a review, in spaceman it merges alone, and browser-control went straight to main.",
+  "dots": [
+   [
+    "blood",
+    100
+   ],
+   [
+    "rune",
+    4
+   ],
+   [
+    "hex",
+    67
+   ],
+   [
+    "opencode-rune",
+    70
+   ],
+   [
+    "opencode",
+    100
+   ],
+   [
+    "knobs",
+    2
+   ],
+   [
+    "spaceman",
+    96
+   ],
+   [
+    "deadbolt",
+    86
+   ],
+   [
+    "bloodshot",
+    99
+   ],
+   [
+    "browser-control",
+    5
+   ],
+   [
+    "anomaly-rune-ui",
+    8
+   ],
+   [
+    "nightmail",
+    100
+   ],
+   [
+    "opencode-mobile",
+    100
+   ],
+   [
+    "psychoscript",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "rekram1-node",
+  "name": "Aiden Cline",
+  "commits": 3302,
+  "repos": 8,
+  "tests": 53,
+  "lines": 135,
+  "note": "Everything goes through a PR. Also made new unit tests opt-in for the core of opencode.",
+  "dots": [
+   [
+    "opencode",
+    100
+   ],
+   [
+    "models.dev",
+    100
+   ],
+   [
+    "blood",
+    100
+   ],
+   [
+    "psychoscript",
+    100
+   ],
+   [
+    "browse",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "R44VC0RP",
+  "name": "Ryan Vogel",
+  "commits": 2835,
+  "repos": 18,
+  "tests": 47,
+  "lines": 375,
+  "note": "Tells the agent in nightmail \"This codebase is yours.\" 89% of commits say more than a title.",
+  "dots": [
+   [
+    "nightmail",
+    84
+   ],
+   [
+    "hex",
+    100
+   ],
+   [
+    "isocast",
+    28
+   ],
+   [
+    "browse",
+    41
+   ],
+   [
+    "deadbolt",
+    100
+   ],
+   [
+    "bellhop",
+    4
+   ],
+   [
+    "opencode-android",
+    15
+   ],
+   [
+    "flicks",
+    0
+   ],
+   [
+    "wrath",
+    0
+   ],
+   [
+    "clip",
+    0
+   ],
+   [
+    "crypt",
+    87
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "kommander",
+  "name": "Sebastian Herrlinger",
+  "commits": 2547,
+  "repos": 13,
+  "tests": 59,
+  "lines": 701,
+  "note": "Big PRs and firm rules: no JSON anywhere in baku, no pushing without asking in darkline.",
+  "dots": [
+   [
+    "darkline",
+    50
+   ],
+   [
+    "baku",
+    61
+   ],
+   [
+    "blood",
+    100
+   ],
+   [
+    "psychoscript",
+    100
+   ],
+   [
+    "rune",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "thdxr",
+  "name": "Dax Raad",
+  "commits": 2447,
+  "repos": 48,
+  "tests": 31,
+  "lines": 35,
+  "note": "Works in the most repos, with the smallest PRs. Wrote \"Move fast and fix forward\" for hokum.",
+  "dots": [
+   [
+    "hex",
+    92
+   ],
+   [
+    "opencode",
+    76
+   ],
+   [
+    "browse",
+    98
+   ],
+   [
+    "thorn",
+    2
+   ],
+   [
+    "thorn-packages",
+    0
+   ],
+   [
+    "opentunnel",
+    41
+   ],
+   [
+    "rune",
+    30
+   ],
+   [
+    "hokum",
+    23
+   ],
+   [
+    "opencode-rune",
+    92
+   ],
+   [
+    "blackout",
+    0
+   ],
+   [
+    "deadbolt",
+    78
+   ],
+   [
+    "nightmail",
+    56
+   ],
+   [
+    "thermite",
+    8
+   ],
+   [
+    "homebrew-tap",
+    4
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "hearnadam",
+  "name": "Adam Hearn",
+  "commits": 1390,
+  "repos": 10,
+  "tests": 82,
+  "lines": 490,
+  "note": "Touches tests more often than anyone else here.",
+  "dots": [
+   [
+    "blood",
+    100
+   ],
+   [
+    "wrath",
+    29
+   ],
+   [
+    "browse",
+    100
+   ],
+   [
+    "opencode",
+    100
+   ],
+   [
+    "crypt",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "jlongster",
+  "name": "James Long",
+  "commits": 944,
+  "repos": 12,
+  "tests": 66,
+  "lines": 482,
+  "note": "Approves nearly every PR in tear. In grim, their own rule tells the agent to push to main and skip the hooks.",
+  "dots": [
+   [
+    "grim",
+    0
+   ],
+   [
+    "opencode",
+    100
+   ],
+   [
+    "tear",
+    98
+   ],
+   [
+    "blood",
+    100
+   ],
+   [
+    "psychoscript",
+    63
+   ],
+   [
+    "rune",
+    0
+   ],
+   [
+    "opencode-drive",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "a",
+  "login": "simonklee",
+  "name": "Simon Klee",
+  "commits": 813,
+  "repos": 5,
+  "tests": 75,
+  "lines": 85,
+  "note": "Small PRs that take their time. The median one stays open for five hours.",
+  "dots": [
+   [
+    "opentui",
+    91
+   ],
+   [
+    "opencode",
+    100
+   ],
+   [
+    "blood",
+    100
+   ]
+  ]
+ },
+ {
+  "s": "m",
+  "login": "Mona-kecil",
+  "name": "Me",
+  "commits": 967,
+  "repos": 24,
+  "tests": 61,
+  "lines": 321,
+  "note": "Closest to Kit Langton on these numbers, by a wide margin. The dots are my public repos only.",
+  "dots": [
+   [
+    "berang",
+    97
+   ],
+   [
+    "daywell",
+    0
+   ],
+   [
+    "vibe-idx",
+    100
+   ],
+   [
+    "fud",
+    69
+   ],
+   [
+    "dotfiles",
+    0
+   ],
+   [
+    "antre",
+    33
+   ],
+   [
+    "site-of-interest",
+    100
+   ]
+  ]
+ }
+]

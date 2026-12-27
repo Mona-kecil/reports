@@ -1,0 +1,472 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import repos from '../../standalone/welding.json';
+import { STANDALONE } from '../../standalone/pages';
+
+const page = STANDALONE.find((p) => p.slug === 'welding')!;
+const url = new URL('/welding/', Astro.site);
+const image = new URL('/og/welding.png', Astro.site);
+const n = (v: number) => v.toLocaleString('en-US');
+
+const joints = [
+  {
+    a: ['8 minutes', 'from opening a PR to merging it, at the median, for the opencode team.'],
+    m: ['8 minutes', 'for me too. Speed is not the difference.'],
+  },
+  {
+    a: ['8 of 1,117', 'opencode PRs merged in the last week had a review from another person. A bot looks at most of them, often after the merge.'],
+    m: ['0 of 438', 'of my merged PRs had one. I work alone, and I have no bot reviewer either.'],
+  },
+  {
+    a: ['38 of 42', 'busy repos run CI. That is where their checking lives.'],
+    m: ['3 of 10', 'of mine do. The rest rely on me, or my agent, remembering to run the tests.'],
+  },
+  {
+    a: ['27 of 42', 'busy repos refuse a change that skips the PR. Only one of those also asks for an approval.'],
+    m: ['1 of 10', 'of mine refuses. In the others a PR is a habit, and I skip it about 4 times in 10.'],
+  },
+  {
+    a: ['148 lines', 'in the median opencode PR.'],
+    m: ['321 lines', 'in mine. More to go wrong in each merge, and more to undo.'],
+  },
+  {
+    a: ['46%', 'of commits touch a test. Two projects, strobe and the opencode desktop app, ban automated tests and check the running app instead.'],
+    m: ['61%', 'of mine do. Writing tests is not my problem. In 7 of my 10 busy repos, no CI runs them.'],
+  },
+  {
+    a: ['Skills about the repo', 'opencode teaches its agents how to open a PR here and how to write a test that will not flake here.'],
+    m: ['Skills about everything', 'Three of my older repos carry the same general pack: slides, spreadsheets, animated GIFs.'],
+  },
+  {
+    a: ['167 fixes merged', 'from their bot in a month. It answers new issues, tries to reproduce the bug, then opens a PR.'],
+    m: ['6 days', 'is how long my auto-fix agent for fud lasted. It ran 7 times, failed the last 5, and I removed it.'],
+  },
+  {
+    a: ['3 of 105', 'repos have a single commit.'],
+    m: ['15 of 65', 'of mine do. I start more than I continue.'],
+  },
+];
+
+const gh = (repo: string, path = '') => `https://github.com/${repo}${path}`;
+const leash = [
+  { s: 'a', repo: 'anomalyco/darkline', rule: 'Ask before pushing, opening a PR, or merging.', fact: 'The agent waits for a person. After the yes it moves fast: the median PR is open for under two minutes.' },
+  { s: 'a', repo: 'anomalyco/tear', rule: 'Every check must be seen to fail.', fact: 'One maintainer merged all of the last 82 PRs and approved 78 of them.' },
+  { s: 'a', repo: 'anomalyco/blood', rule: 'Wait for review and green CI before merging.', fact: 'A merge queue and one required gate. The median PR takes 46 minutes.' },
+  { s: 'm', repo: 'Mona-kecil/berang', rule: 'Model first.', fact: 'A formal model comes before the code, and CI checks it. My tightest repo.' },
+  { s: 'a', repo: 'anomalyco/opencode', rule: 'Run checks and guardrails once, when preparing a PR.', fact: 'Three checks must pass. Then the author merges.' },
+  { s: 'm', repo: 'Mona-kecil/vibe-idx', rule: 'Do not reinterpret silently.', fact: 'One required check, and the agent must stop when I use a word the glossary defines differently.' },
+  { s: 'a', repo: 'anomalyco/hokum', rule: 'Move fast and fix forward: merge once it compiles.', fact: 'Half of the PRs merge in under a minute.' },
+  { s: 'a', repo: 'anomalyco/spaceman', rule: 'Agents merge their own Spaceman PRs and redeploy without asking.', fact: 'The median PR is open for 30 seconds.' },
+  { s: 'm', repo: 'Mona-kecil/daywell', rule: null, fact: 'No rule file, no CI, 138 commits straight to main. It does have 141 test files.' },
+  { s: 'a', repo: 'anomalyco/browser-control', rule: 'Commit and push straight to `main`, no PRs.', fact: 'It goes on: "Merge any open PR without asking."' },
+];
+
+const plan = [
+  ['Run the tests I already have', 'daywell has 141 test files and antre has 30, and neither has a CI workflow. This is one short file each.'],
+  ['Make the check a gate', 'Four of the 50 PRs I merged into fud had a failing check. Copy opencode: a PR is required, checks are required, approvals are not.'],
+  ['Make red mean something', 'The daily data job in vibe-idx has failed on every run since 9 December, and the latest one still uploaded its data. Either it is broken or the alarm is.'],
+  ['Swap borrowed skills for two of my own', 'One for how to open a PR in this repo, one for how to prove a change works. Delete the general packs.'],
+  ['Ship smaller pieces', 'Aim for under 200 lines. It costs nothing when a merge takes 8 minutes.'],
+  ['Bring the bot back, smaller', 'Start with reproducing a bug and saying what it found. Let it write fixes once that works, and tell me when it fails.'],
+];
+
+const W = 1000, H = 420, L = 44, R = 16, T = 14, B = 40;
+const x = (c: number) => L + ((Math.log10(c) - 1) / (Math.log10(12000) - 1)) * (W - L - R);
+const y = (p: number) => T + (1 - p / 100) * (H - T - B);
+const dots = repos.filter((r) => r.c >= 10);
+const named: Record<string, [number, number, string]> = {
+  opencode: [0, 22, 'middle'], rune: [0, 22, 'middle'], tear: [0, -13, 'middle'], strobe: [0, -13, 'middle'], berang: [0, 22, 'middle'],
+  daywell: [0, -13, 'middle'], fud: [0, 22, 'middle'], antre: [0, 22, 'middle'], grim: [6, -13, 'end'], darkline: [0, 22, 'middle'], 'browser-control': [0, -13, 'middle'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.summary} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Reports" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.summary} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const t = JSON.parse(localStorage.getItem('reader:settings') || '{}').theme;
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+        if (t === 'light' || t === 'sepia') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <nav><a href="/">Reports</a></nav>
+
+    <header class="wrap">
+      <h1>Welding agents</h1>
+      <p class="lede">
+        How Anomaly, the team behind opencode, builds with AI agents, next to how I do. I measured every repo on both
+        sides over the last 90 days. We merge at the same speed. The difference is in the checks: they automate theirs, and I
+        mostly don't.
+      </p>
+    </header>
+
+    <main>
+      <section class="joint wrap" aria-label="Anomaly and my repos side by side">
+        <div class="seam" aria-hidden="true"><canvas></canvas></div>
+        <div class="row plates">
+          <div class="side a"><h2>Anomaly</h2><p>105 public repos, 66 of them active. 49,309 commits.</p></div>
+          <div class="side m"><h2>Me</h2><p>65 repos, 24 of them active. 967 commits.</p></div>
+        </div>
+        {
+          joints.map(({ a, m }) => (
+            <div class="row">
+              <div class="side a"><strong>{a[0]}</strong><p>{a[1]}</p></div>
+              <div class="side m"><strong>{m[0]}</strong><p>{m[1]}</p></div>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="wrap">
+        <h2>There is no single Anomaly style</h2>
+        <p class="intro">
+          Each repo sets its own leash, and the agents read it from a rule file. Here are ten, from the tightest to the
+          loosest, with mine placed among them.
+        </p>
+        <ol class="leash">
+          {
+            leash.map((l) => (
+              <li class={l.s}>
+                <a href={gh(l.repo)}>{l.repo.split('/')[1]}</a>
+                <div>
+                  {l.rule && <q>{l.rule.replaceAll('`', '')}</q>}
+                  <p>{l.fact}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="wrap">
+        <h2>Their busiest repos use pull requests</h2>
+        <p class="intro">
+          Every Anomaly repo with more than a thousand commits sends at least half of them through PRs. The quieter ones do
+          whatever suits their author, from always to never, and so do mine.
+        </p>
+        <figure>
+          <div class="legend"><span class="key a">Anomaly</span><span class="key m">Me</span></div>
+          <div class="plot">
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Share of commits that came through a pull request, by number of commits in 90 days. The table below has every value.">
+              {[0, 50, 100].map((p) => (
+                <g><line class="grid" x1={L} x2={W - R} y1={y(p)} y2={y(p)} /><text class="tick" x={L - 8} y={y(p) + 4} text-anchor="end">{p}%</text></g>
+              ))}
+              {[10, 100, 1000, 10000].map((c) => <text class="tick" x={x(c)} y={H - 14} text-anchor={c === 10 ? 'start' : 'middle'}>{n(c)}</text>)}
+              {dots.map((r) => (
+                <circle class={`dot ${r.s}`} cx={x(r.c)} cy={y(r.pr ?? 0)} r="6.5" tabindex="0" data-tip={`${r.n}|${n(r.c)} commits, ${r.pr}% through PRs`} />
+              ))}
+              {dots.filter((r) => named[r.n]).map((r) => (
+                <text class="name" x={x(r.c) + named[r.n][0]} y={y(r.pr ?? 0) + named[r.n][1]} text-anchor={named[r.n][2]}>{r.n}</text>
+              ))}
+            </svg>
+            <div class="tip" hidden></div>
+          </div>
+          <figcaption>Up: share of commits that came through a PR. Right: commits in 90 days. Public repos with at least 10.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap">
+        <h2>What I would change in my shop</h2>
+        <ol class="plan">
+          {plan.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+        <h3 class="keep">What I would keep</h3>
+        <p class="intro">
+          The formal models in berang. I found nothing at Anomaly that requires one before the code, though their own tool,
+          tear, hunts the same kind of bug. The glossaries in fud and vibe-idx, which stop an agent from guessing what a
+          word means. And the habit of touching a test in more than half of my commits.
+        </p>
+      </section>
+
+      <section class="wrap">
+        <h2>Every repo</h2>
+        <form class="filters" onsubmit="return false">
+          <fieldset>
+            <legend class="sr">Whose repos</legend>
+            <label><input type="radio" name="side" value="" checked /><span>Both</span></label>
+            <label><input type="radio" name="side" value="a" /><span>Anomaly</span></label>
+            <label><input type="radio" name="side" value="m" /><span>Me</span></label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="active" checked /> Active in the last 90 days</label>
+          <label class="search"><span class="sr">Search repos</span><input type="search" name="q" placeholder="Search repos" /></label>
+        </form>
+        <p class="count" aria-live="polite"></p>
+        <table>
+          <thead>
+            <tr><th scope="col">Repo</th><th scope="col">Commits</th><th scope="col">Via PR</th><th scope="col">Touch tests</th><th scope="col">CI</th><th scope="col">Rule file</th></tr>
+          </thead>
+          <tbody>
+            {
+              repos.map((r) => (
+                <tr data-s={r.s} data-c={r.c} data-q={`${r.n} ${r.d} ${r.note} ${r.lang}`.toLowerCase()}>
+                  <th scope="row">
+                    <a class={`key ${r.s}`} href={gh(r.u)}>{r.n}</a>
+                    {(r.note || r.d) && <p>{r.note || r.d}</p>}
+                  </th>
+                  <td data-l="Commits">{r.c ? n(r.c) : <span class="quiet">last {r.last.slice(0, 7)}</span>}</td>
+                  <td data-l="Via PR">{r.c ? `${r.pr}%` : ''}</td>
+                  <td data-l="Touch tests">{r.c ? `${r.t}%` : ''}</td>
+                  <td data-l="CI">{r.ci ? 'Yes' : 'No'}</td>
+                  <td data-l="Rule file">{r.rf ? 'Yes' : 'No'}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap method">
+        <h2>How I counted</h2>
+        <ul>
+          <li>Commits are on each repo's default branch, from 29 September to 27 December 2026. Forks are left out: 11 of theirs and 7 of mine.</li>
+          <li>30 of my repos are private. They count in the totals above, but not in the chart, the table or the list of rules.</li>
+          <li>A busy repo has at least 20 commits in those 90 days. That is 42 of theirs and 10 of mine.</li>
+          <li>For Anomaly, a commit came through a PR if its title ends in a PR number, so the real share may be a little higher. For mine I asked GitHub.</li>
+          <li>The opencode PR numbers cover the 1,117 PRs merged from 20 to 27 December. The 8 minutes is for team members only. My PR numbers cover all 90 days.</li>
+          <li>I can only see what is on GitHub. If they review each other's work in chat or on calls, it does not show here.</li>
+          <li>"CI" means a GitHub Actions workflow in the repo. "Rule file" means an AGENTS.md or CLAUDE.md.</li>
+          <li>"Touch tests" means the commit changed a test file. It says nothing about whether the test is any good.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      const seam = document.querySelector<HTMLElement>('.seam')!;
+      const canvas = seam.querySelector('canvas')!;
+      const ctx = canvas.getContext('2d')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      // Heat tints of steel, from cold metal to the molten tip.
+      const tints = ['#7f8a94', '#6f87a3', '#5d78ad', '#7a65a3', '#a06a4c', '#cf9a3c', '#f0b64a', '#ff7a2b'];
+      const step = 9;
+      let laid = 0, target = 0, raf = 0;
+
+      function draw() {
+        const w = seam.clientWidth, h = seam.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, rx = Math.min(13, w / 2 - 2);
+        const gap = getComputedStyle(document.documentElement).getPropertyValue('--gap');
+        ctx.fillStyle = gap;
+        ctx.fillRect(cx - 1.5, 0, 3, h);
+        const count = Math.floor(laid / step), full = laid >= h - step;
+        for (let i = 0; i < count; i++) {
+          const back = full || still.matches ? 99 : count - 1 - i;
+          const tint = tints[Math.max(0, 7 - Math.floor(back / 2.4))];
+          const wob = Math.sin(i * 12.9898) * 0.9;
+          ctx.beginPath();
+          ctx.ellipse(cx + wob * 0.6, i * step + 9, rx + wob, 9, 0, 0, Math.PI * 2);
+          ctx.fillStyle = tint;
+          ctx.fill();
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = 'rgba(12,16,20,.38)';
+          ctx.stroke();
+        }
+      }
+      function tick() {
+        raf = 0;
+        laid += (target - laid) * 0.16;
+        if (Math.abs(target - laid) < 0.5) laid = target;
+        draw();
+        if (laid !== target) raf = requestAnimationFrame(tick);
+      }
+      function aim() {
+        const h = seam.clientHeight;
+        // The weld only moves forward: scrolling back up does not undo it.
+        target = still.matches ? h : Math.min(h, Math.max(target, innerHeight * 0.72 - seam.getBoundingClientRect().top));
+        if (still.matches) laid = target;
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      addEventListener('scroll', aim, { passive: true });
+      new ResizeObserver(aim).observe(seam);
+      aim();
+
+      const tip = document.querySelector<HTMLElement>('.tip')!;
+      const plot = document.querySelector<HTMLElement>('.plot')!;
+      const show = (dot: Element) => {
+        const [name, text] = dot.getAttribute('data-tip')!.split('|');
+        const b = document.createElement('b');
+        b.textContent = name;
+        tip.replaceChildren(b, text);
+        tip.hidden = false;
+        const d = dot.getBoundingClientRect(), p = plot.getBoundingClientRect();
+        const left = d.left + d.width / 2 - p.left - tip.offsetWidth / 2;
+        const over = d.top - p.top - tip.offsetHeight - 8;
+        tip.style.left = `${Math.max(0, Math.min(p.width - tip.offsetWidth, left))}px`;
+        tip.style.top = `${over < 0 ? d.bottom - p.top + 8 : over}px`;
+      };
+      const dots = [...document.querySelectorAll<SVGCircleElement>('.dot')];
+      for (const d of dots) {
+        d.addEventListener('focus', () => show(d));
+        d.addEventListener('blur', () => (tip.hidden = true));
+      }
+      plot.addEventListener('pointermove', (e) => {
+        let best: SVGCircleElement | null = null, near = 26;
+        for (const d of dots) {
+          const r = d.getBoundingClientRect();
+          const far = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+          if (far < near) [near, best] = [far, d];
+        }
+        if (best) show(best);
+        else tip.hidden = true;
+      });
+      plot.addEventListener('pointerleave', () => (tip.hidden = true));
+
+      const form = document.querySelector<HTMLFormElement>('.filters')!;
+      const rows = [...document.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+      const filter = () => {
+        const f = new FormData(form), side = f.get('side'), q = String(f.get('q')).trim().toLowerCase();
+        let shown = 0;
+        for (const r of rows) {
+          const ok = (!side || r.dataset.s === side) && (!f.get('active') || r.dataset.c !== '0') && r.dataset.q!.includes(q);
+          r.hidden = !ok;
+          if (ok) shown++;
+        }
+        document.querySelector('.count')!.textContent = shown ? `${shown} repos` : 'No repo matches. Try a shorter search or include quiet repos.';
+      };
+      form.addEventListener('input', filter);
+      filter();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --bg: #e8ebed; --panel: #ffffff; --ink: #14181c; --soft: #4c555d; --line: #cbd1d6; --gap: #14181c;
+    --a: #257de0; --m: #f47230;
+  }
+  :root[data-theme='dark'] { color-scheme: dark; --bg: #111417; --panel: #1b1e21; --ink: #eceff1; --soft: #a3adb5; --line: #343b41; --gap: #000; --a: #338ced; --m: #e76624; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) { color-scheme: dark; --bg: #111417; --panel: #1b1e21; --ink: #eceff1; --soft: #a3adb5; --line: #343b41; --gap: #000; --a: #338ced; --m: #e76624; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 'Archivo Variable', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  nav { padding: 20px; font-size: 15px; }
+  h1, h2, h3, strong { font-stretch: 118%; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 10.5vw, 124px); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; padding-top: clamp(24px, 6vw, 72px); }
+  h2 { font-size: clamp(27px, 4vw, 42px); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; }
+  h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; max-width: 36em; margin: 28px 0 clamp(40px, 7vw, 80px); color: var(--soft); text-wrap: pretty; }
+  .intro { max-width: 40em; margin-top: 14px; color: var(--soft); text-wrap: pretty; }
+  main > section + section { margin-top: clamp(88px, 13vw, 160px); }
+
+  .joint { position: relative; }
+  .seam { position: absolute; inset: 0 auto 0 50%; width: 32px; margin-left: -16px; }
+  .seam canvas { width: 100%; height: 100%; display: block; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); }
+  .row + .row { border-top: 1px solid var(--line); }
+  .side { padding: 34px 52px 36px 32px; }
+  .side.m { padding: 34px 32px 36px 52px; }
+  .side p { color: var(--soft); max-width: 27em; text-wrap: pretty; }
+  .side strong { display: block; font-size: clamp(25px, 3.5vw, 38px); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .plates .side { padding-block: 40px; }
+  .plates h2 { margin-bottom: 10px; }
+  .plates h2::before, .key::before { content: ''; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0.1em; background: var(--a); }
+  .plates .m h2::before, .key.m::before { background: var(--m); }
+
+  .leash, .plan { list-style: none; padding: 0; margin-top: 36px; }
+  .leash li { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .leash li > a { font-weight: 650; justify-self: start; align-self: start; }
+  .leash li > a::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; background: var(--a); }
+  .leash li.m > a::before { background: var(--m); }
+  .leash q { font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  .leash q + p { margin-top: 6px; }
+  .leash p { color: var(--soft); }
+
+  figure { background: var(--panel); padding: 24px; margin-top: 32px; }
+  .legend { display: flex; gap: 20px; font-size: 15px; margin-bottom: 10px; }
+  .legend .key::before { width: 10px; height: 10px; }
+  .plot { position: relative; }
+  .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick { fill: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .name { fill: var(--ink); font-size: 13px; pointer-events: none; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+  .dot { fill: var(--a); stroke: var(--panel); stroke-width: 2; }
+  .dot.m { fill: var(--m); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.35; padding: 8px 11px; border-radius: 4px; white-space: nowrap; }
+  .tip b { display: block; }
+  figcaption { font-size: 15px; color: var(--soft); margin-top: 12px; }
+
+  .plan { counter-reset: n; display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; }
+  .plan li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; align-content: start; }
+  .plan li::before { content: counter(n); font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--soft); }
+  .plan p { grid-column: 2; margin-top: 6px; color: var(--soft); }
+  .keep { margin-top: 56px; font-size: 24px; }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+  fieldset { border: 0; padding: 0; display: flex; }
+  fieldset label { position: relative; cursor: pointer; }
+  fieldset input { position: absolute; opacity: 0; inset: 0; }
+  fieldset span { display: block; padding: 9px 16px; border: 1px solid var(--line); margin-right: -1px; background: var(--panel); }
+  fieldset input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  fieldset input:focus-visible + span { outline: 2px solid var(--a); outline-offset: 2px; }
+  .check { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--ink); }
+  .search { margin-left: auto; }
+  input[type='search'] { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 0; padding: 9px 14px; width: 220px; -webkit-appearance: none; appearance: none; }
+  input::placeholder { color: var(--soft); opacity: 1; }
+  .count { margin: 18px 0 8px; font-size: 15px; color: var(--soft); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { text-align: right; font-size: 14px; font-weight: 500; color: var(--soft); padding: 8px 0 8px 20px; white-space: nowrap; }
+  thead th:first-child { text-align: left; padding-left: 0; }
+  tbody tr { border-top: 1px solid var(--line); }
+  tbody th { text-align: left; font-weight: 400; padding: 15px 0; }
+  tbody th a { font-weight: 650; }
+  tbody th p { color: var(--soft); font-size: 15.5px; line-height: 1.45; max-width: 36em; margin-top: 2px; text-wrap: pretty; }
+  tbody td { text-align: right; vertical-align: top; padding: 15px 0 15px 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quiet { color: var(--soft); }
+  .method ul { padding-left: 1.1em; margin-top: 20px; max-width: 44em; color: var(--soft); }
+  .method li + li { margin-top: 9px; }
+  .method { padding-bottom: 96px; }
+
+  @media (max-width: 720px) {
+    nav { padding: 16px 20px; }
+    .seam { left: 0; margin-left: 0; width: 28px; }
+    .row { grid-template-columns: 1fr; margin-left: 14px; }
+    .side, .side.m { padding: 24px 18px 14px 34px; }
+    .side.m { padding: 0 18px 26px 34px; }
+    .plates .side { padding-block: 26px 14px; }
+    .plates .side.m { padding-block: 8px 26px; }
+    .side strong::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; vertical-align: 0.14em; background: var(--a); }
+    .side.m strong::before { background: var(--m); }
+    .leash li { grid-template-columns: 1fr; gap: 8px; }
+    figure { padding: 18px 14px; }
+    .plot { overflow-x: auto; }
+    .plot svg { width: 720px; }
+    .plan { grid-template-columns: 1fr; gap: 28px; }
+    .search, input[type='search'] { width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tbody tr:not([hidden]) { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 16px 0; }
+    tbody th { flex: 1 0 100%; padding: 0 0 6px; }
+    tbody td { padding: 0; font-size: 14.5px; }
+    tbody td:not(:empty)::before { content: attr(data-l) ' '; color: var(--soft); }
+    tbody td:empty { display: none; }
+  }
+</style>

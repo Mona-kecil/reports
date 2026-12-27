@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import SettingsButton from '../components/SettingsButton.astro';
 import { REPORTS, formatDate, reportHref } from '../reports';
+import { STANDALONE } from '../standalone/pages';
 ---
 
 <Base title="Reports" description="Long-form reports and books from monosodiums." og="index">
@@ -13,6 +14,23 @@ import { REPORTS, formatDate, reportHref } from '../reports';
   <main class="page">
     <h1 class="page-title">Reports</h1>
     <ul class="shelf">
+      {
+        STANDALONE.map((page) => (
+          <li>
+            <a href={`/${page.slug}/`}>
+              <div class="cover" style={`--cover: ${page.cover.color}`} aria-hidden="true">
+                <span class="name">{page.title}</span>
+                <span class="sub">{page.cover.note}</span>
+              </div>
+              <div>
+                <h2>{page.title}</h2>
+                <p>{page.summary}</p>
+                <time datetime={page.date}>{formatDate(page.date)}</time>
+              </div>
+            </a>
+          </li>
+        ))
+      }
       {
         REPORTS.map((report) => (
           <li>

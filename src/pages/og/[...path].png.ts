@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import { renderOg } from '../../og';
+import { STANDALONE } from '../../standalone/pages';
 import { REPORTS, loadChapters, loadGlossary } from '../../reports';
 
 const LIBRARY_COLOR = '#1f2733';
 
 export async function getStaticPaths() {
-  const cards = [{ path: 'index', eyebrow: 'monosodiums', title: 'Reports', note: REPORTS.length === 1 ? '1 report' : `${REPORTS.length} reports`, color: LIBRARY_COLOR }];
+  const cards = [{ path: 'index', eyebrow: 'monosodiums', title: 'Reports', note: `${REPORTS.length + STANDALONE.length} reports`, color: LIBRARY_COLOR }];
+  for (const page of STANDALONE) cards.push({ path: page.slug, eyebrow: 'Report', title: page.title, note: page.cover.note, color: page.cover.color });
   for (const report of REPORTS) {
     const chapters = await loadChapters(report);
     const kicker = chapters.length === 1 ? 'Report' : `${chapters.length} chapters`;

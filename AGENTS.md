@@ -30,6 +30,10 @@ When the owner asks you to "write up", "research", "make a report on", or "expla
 8. **Verify live** with `npm run verify -- https://reports.monosodiums.com`, then commit and push.
 9. **Report back** with the live URL of the report and anything you could not verify.
 
+## Freestyle pages
+
+Not every write-up has to be a book. When the owner asks for a freestyle page, build it as its own `src/pages/<slug>/index.astro` with its own styles, and add an entry to `src/standalone/pages.ts` so the library and the Open Graph image pick it up. `docs/writing.md` does not apply to these pages. The numbers must still be real, and the repo is public, so never name the owner's private repositories. `src/pages/welding/` is the first one.
+
 ## Traps this repo has already hit
 
 - **Run wrangler only through the npm scripts, from this folder.** Running `wrangler` from your home directory creates `~/.wrangler`, which wrangler then treats as its config folder, so it stops finding the owner's login and says "You are not authenticated". If that happens, check the folder's contents are only logs and caches from your session, then delete `~/.wrangler`.
